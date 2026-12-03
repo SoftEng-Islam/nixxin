@@ -32,6 +32,5 @@
     pnpm
     corepack
     typescript
-    typescript-go
   ];
 }
