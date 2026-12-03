@@ -26,7 +26,7 @@
     PATH = [ "/home/softeng/.local/share/pnpm" ];
   };
 
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = with pkgs.unstable; [
     nodejs
     yarn
     pnpm
