@@ -10,12 +10,12 @@ with forge.lib;
 {
   imports = [
     ./greeter.nix
+    ./luciole
   ];
 
   home-manager.users.${settings.user.username} = {
     imports = [
       inputs.noctalia.homeModules.default
-      # inputs.luciole.homeModules.default
     ];
     home.file = {
       "noctalia/captures/.keep".text = "";
