@@ -19,8 +19,8 @@ self: {
   system.stateVersion = "25.05"; # Did you read the comment?
   system.useTmpfs = true;
   system.enableLogs = false; # To enable logs
-  system.upgrade.enable = true;
-  system.upgrade.allowReboot = true;
+  system.upgrade.enable = false;
+  system.upgrade.allowReboot = false;
   system.upgrade.channel = "https://channels.nixos.org/nixos-unstable";
   home.stateVersion = "25.05";
   home.backupFileExtension = null;

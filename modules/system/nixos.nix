@@ -25,11 +25,7 @@ in
   nix.package = pkgs.nixVersions.latest;
   nix.gc.automatic = false;
   nix.gc.dates = "03:15";
-  # Keep generations around longer before GC. On a slow link, GC'ing a
-  # generation you might roll back to means re-downloading everything
-  # in it later. 10d -> 30d costs disk, not bandwidth, so it's a good
-  # trade when bandwidth is the scarce resource.
-  nix.gc.options = "--delete-older-than 30d";
+  nix.gc.options = "--delete-older-than 14d";
   nix = {
     settings = {
       # Tell nix to use the xdg spec for base directories
@@ -56,77 +52,40 @@ in
         "nix-builder"
       ];
 
-      # Let the system decide the number of max jobs
-      # based on available system specs. Usually this is
-      # the same as the number of cores your CPU has.
-      max-jobs = "auto";
+      # Tuned for Ryzen 5 3400G (4C/8T, ~13 GiB usable RAM) so local builds
+      # stay responsive and avoid OOM on heavy C++/Rust derivations.
+      max-jobs = 4;
+      cores = 2;
 
       # Always build inside sandboxed environments
       sandbox = true;
       sandbox-fallback = false;
 
-      # Supported system features
-      system-features = [
-        "benchmark" # May apply to packages or tests that depend on benchmarking features.
-        # "big-parallel" # Enables tasks designed for builds that heavily leverage parallelism (> 16 cores), but enabling it on a system with a low core count (e.g., 4 logical cores) can lead to inefficiencies and potential issues:
-        "cgroups" # Specifies that the system supports Linux cgroups (Control Groups), which are often used for resource isolation.
-        "kvm" # Indicates that the system can perform builds inside a KVM virtual machine.
-        "nixos" # Indicates that the system is running NixOS. This is automatically set on NixOS.
-        # "nixos-test" # It allows for automated tests of NixOS modules, configurations, and services in virtual machines or containers. Tests typically run within QEMU virtual machines (or other supported backends) that emulate a full NixOS system.
-        "reproducible-paths" # Ensures paths in builds are highly deterministic.
-        "sandbox" # Indicates that builds should be sandboxed. A sandboxed build means that the environment is completely isolated and cannot access the host filesystem or network, ensuring purity in builds.
+      # Supported system features (mkForce avoids merging unwanted defaults)
+      system-features = lib.mkForce [
+        "benchmark"
+        "cgroups"
+        "kvm"
+        "nixos"
+        "reproducible-paths"
+        "sandbox"
       ];
 
-      # Continue building derivations even if one fails
-      # keep-going = false;
-
-      # ---- Slow-connection tuning (500Kib/s - 1Mib/s) ----
-      #
-      # Fall back to building from source locally when a substitute can't
-      # be fetched (times out / cache miss / connection drop). On a fast
-      # link this rarely matters; on a slow one it's the difference between
-      # a build that finishes and one that hangs retrying a stalled download.
+      # ---- Fast-internet tuning ----
       fallback = true;
+      stalled-download-timeout = 60;
+      connect-timeout = 15;
+      max-substitution-jobs = 16;
+      narinfo-cache-negative-ttl = 3600;
+      tarball-ttl = 3600;
 
-      # Give the connection much longer before Nix decides the download
-      # has truly stalled. 30s is too aggressive on a slow/flaky link -
-      # a big NAR can legitimately go quiet for a while between chunks.
-      # 300s (5 min) avoids false-positive retries that waste the bytes
-      # you already downloaded.
-      stalled-download-timeout = 300;
-
-      # Give TCP/TLS handshakes more room before giving up, since slow
-      # links often mean slow/variable latency too, not just low throughput.
-      connect-timeout = 60;
-
-      # How many derivations can be substituted (downloaded) at once.
-      # Nix's default (16) will happily try to pull that many NARs in
-      # parallel, which just slices your 500Kib/s-1Mib/s pipe into tiny
-      # shares and makes everything time out. Keep this low so each
-      # download actually gets meaningful throughput.
-      max-substitution-jobs = 3;
-
-      # How long negative narinfo lookups ("this substituter doesn't have
-      # this path") are cached. Longer means fewer repeat round-trips to
-      # substituters that are never going to have the package anyway.
-      narinfo-cache-negative-ttl = 86400; # 1 day
-
-      # How long flake input tarballs are considered fresh before Nix
-      # re-checks upstream for updates. Longer means `nix flake` / rebuild
-      # commands don't re-fetch/re-check inputs on every invocation.
-      tarball-ttl = 604800; # 1 week
-
-      # If we haven't received data for >= 300s, retry the download
-      # (see stalled-download-timeout above - this comment now matches
-      # the tuned value rather than the old 30s default).
-
-      # for direnv GC roots
-      # Keep build-time-only dependencies around instead of letting the
-      # GC roots expire them. On a slow link, re-fetching a compiler or
-      # header package you already pulled down for a previous rebuild is
-      # far more expensive than the extra disk space costs you.
-      keep-outputs = true;
+      # Keep derivations for direnv; fast internet can re-fetch build outputs.
+      keep-outputs = false;
       keep-derivations = true;
+
+      # Trigger automatic GC mid-build if free space drops below 1 GiB.
+      min-free = 1073741824;
+      max-free = 5368709120;
 
       # Don't warn me that my git tree is dirty, I know.
       warn-dirty = false;
@@ -137,21 +96,12 @@ in
       # external builders can also pick up those substituters
       builders-use-substitutes = true;
 
-      # The special value 0 means that the builder should use all available CPU cores in the system.
-      cores = 0;
-
-      # Maximum number of parallel TCP connections used to fetch narinfo
-      # metadata and imports. Lowered from 35 -> 8: on a 500Kib/s-1Mib/s
-      # link, dozens of simultaneous connections just cause contention and
-      # timeouts rather than more throughput. Actual NAR download
-      # concurrency is separately capped by max-substitution-jobs above.
-      http-connections = 8;
+      http-connections = 25;
 
       extra-sandbox-paths = [
         "/dev/kfd"
         "/sys/devices/virtual/kfd"
         "/dev/dri"
-        "/dev/dri/renderD128"
         "/run/opengl-driver"
         "/run/binfmt"
       ];
@@ -161,40 +111,25 @@ in
         "nix-command"
         "flakes"
         "pipe-operators"
-        "recursive-nix"
       ];
 
       trusted-substituters = [ "https://nix-community.cachix.org" ];
-      # NOTE (bandwidth): every one of these is queried for narinfo on
-      # every derivation Nix evaluates, even ones you never actually pull
-      # from that cache. That's small metadata traffic per-substituter,
-      # but it adds up to a lot of round trips on a slow link across a
-      # full rebuild. If you notice long "querying info about..." pauses,
-      # consider trimming this down to just the caches you actually use
-      # day-to-day (cache.nixos.org + nix-community cover the vast
-      # majority of nixpkgs + community packages) and re-adding the rest
-      # only when a specific input needs them.
-      substituters = [
-        "https://cache.nixos.org" # funny binary cache
-        "https://cache.privatevoid.net" # for nix-super
-        "https://nix-community.cachix.org" # nix-community cache
-        "https://hyprland.cachix.org" # hyprland
-        "https://nixpkgs-unfree.cachix.org" # unfree-package cache
-        "https://nixpkgs-python.cachix.org" # nixpkgs-python
-        "https://nixpkgs-wayland.cachix.org" # nixpkgs-wayland
+      # cache.nixos.org is included by NixOS default; Noctalia and WezTerm
+      # caches are appended in their respective modules.
+      extra-substituters = [
+        "https://nix-community.cachix.org"
+        "https://hyprland.cachix.org"
+        "https://nixpkgs-python.cachix.org"
+        "https://nixpkgs-wayland.cachix.org"
         "https://yazi.cachix.org"
-        "https://noctalia.cachix.org"
       ];
 
-      # Enable cachix
-      trusted-public-keys = [
-        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      extra-trusted-public-keys = [
         "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "nixpkgs-wayland.cachix.org-1:3lwxaILxMRkVhehr5StQprHdEo4IrE8sRho9R9HOLYA="
         "nixpkgs-python.cachix.org-1:hxjI7pFxTyuTHn2NkvWCrAUcNZLNS3ZAvfYNuYifcEU="
         "yazi.cachix.org-1:Dcdz63NZKfvUCbDGngQDAZq6kOroIrFoyO064uvLh8k="
-        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       ];
     };
 
@@ -245,44 +180,19 @@ in
 
   # Upgrade System
   system = {
-    # Automatic/Unattended upgrades in general are one of the dumbest things you can set up
-    # on virtually any Linux distribution. While NixOS would logically mitigate some of its
-    # side effects, you are still risking a system that breaks without you knowing. If the
-    # bootloader also breaks during the upgrade, you may not be able to roll back at all.
-    # tl;dr: upgrade manually, review changelogs.
-    # On a slow/metered link, autoUpgrade is even less appealing: a "daily"
-    # timer means a full flake-input re-fetch + rebuild every single day
-    # whether you're around to babysit it or not. Left as settings-gated
-    # below; just flagging it as the biggest bandwidth sink in this file
-    # if it's ever flipped on.
-    autoUpgrade.enable = settings.system.upgrade.enable or false;
-    autoUpgrade.upgrade = settings.system.upgrade.enable or false;
-    autoUpgrade.dates = "daily";
-    autoUpgrade.allowReboot = settings.system.upgrade.allowReboot or false;
-    autoUpgrade.channel = settings.system.upgrade.channel;
-    autoUpgrade.operation = "switch";
-    autoUpgrade.flags = [
-      "--update-input"
-      "nixpkgs"
-      "--commit-lock-file"
-    ];
+    autoUpgrade = {
+      enable = settings.system.upgrade.enable or false;
+      dates = "weekly";
+      allowReboot = settings.system.upgrade.allowReboot or false;
+      flake = "${HOME}/nixxin";
+      operation = "switch";
+      flags = [
+        "--update-input"
+        "nixpkgs"
+        "--commit-lock-file"
+      ];
+    };
     stateVersion = settings.system.stateVersion;
-  };
-
-  # ------------------------------------------------
-  # ---- Enable automatic updates
-  # ------------------------------------------------
-  # Only enable the upgrade timer when system.upgrade.enable is true.
-  # Previously this was always enabled, causing unnecessary periodic rebuilds.
-  systemd.timers.nixos-upgrade = {
-    enable = settings.system.upgrade.enable or false;
-    timerConfig.OnCalendar = "weekly";
-    wantedBy = [ "timers.target" ];
-  };
-  systemd.services.nixos-upgrade = {
-    enable = settings.system.upgrade.enable or false;
-    script = "${pkgs.nixos-rebuild}/bin/nixos-rebuild switch --upgrade";
-    serviceConfig.Type = "oneshot";
   };
 
   # Nicely reload system units when changing configs
@@ -300,10 +210,7 @@ in
   programs.nh = {
     enable = true;
     clean.enable = true;
-    # Keep more generations before nh prunes them, for the same reason as
-    # nix.gc.options above - pruning a generation you still want back
-    # means re-downloading its closure on a slow link.
-    clean.extraArgs = "--keep-since 14d --keep 5";
+    clean.extraArgs = "--keep-since 7d --keep 5";
     flake = "${HOME}/nixxin";
   };
 
@@ -356,16 +263,12 @@ in
       libdrm
       libva
       vulkan-loader
-      # libvulkan.so
-      vulkan-validation-layers # validation layer runtime
       pipewire
       sqlite
       mesa
       mesa_i686
       ocl-icd
-      opencl-headers
       llvmPackages.openmp
-      rocmPackages.clr
     ];
   };
 
@@ -391,7 +294,6 @@ in
   environment.variables = {
     NIX_AUTO_RUN = "1"; # auto-run programs using nix-index-database
     NIXPKGS_ALLOW_UNFREE = "1"; # support for non-free (proprietary) software.
-    NIXPKGS_ALLOW_INSECURE = "1";
     # NIXPKGS_ALLOW_BROKEN = "1"; # allow broken packages to be installed.
     # NIXPKGS_ALLOW_UNFREE_OVERLAYS = "1"; # allow unfree overlays to be used.
     # NIXPKGS_ALLOW_BROKEN_OVERLAYS = "1"; # allow broken overlays to be used.
@@ -428,7 +330,6 @@ in
   environment.systemPackages = with pkgs; [
     # Nix Related Packages
     cached-nix-shell # fast nix-shell scripts
-    fmt # Small, safe and fast formatting library
     home-manager # A Nix-based user environment configurator
     inxi # Full featured CLI system information tool
     nix-bash-completions # Bash completions for Nix, NixOS, and NixOps
@@ -457,11 +358,6 @@ in
 
     # Nix Formatters
     nixdoc # Generate documentation for Nix functions
-
-    # Yet another nix cli helper
-    nh
-
-    fwupd
 
     nix-converter
 

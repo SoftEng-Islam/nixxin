@@ -1,4 +1,8 @@
-{ settings, ... }: {
+{ settings, lib, ... }: {
+  # programs.hyprlock enables NixOS services.hypridle by default, which starts
+  # hypridle without a config and crashes; Noctalia handles idle/locking.
+  services.hypridle.enable = lib.mkForce false;
+
   home-manager.users.${settings.user.username} = {
     services.hypridle = {
       enable = false;

@@ -39,12 +39,12 @@ let
 in
 lib.mkIf (settings.modules.networking.wifi or false) {
   # Add the out-of-tree 8188eu kernel module
-  boot.extraModulePackages = [ rtl8188eus ];
+#  boot.extraModulePackages = [ rtl8188eus ];
 
   # Blacklist conflicting in-tree kernel drivers
   boot.blacklistedKernelModules = [
-    "rtl8xxxu"
-    "r8188eu"
+#    "rtl8xxxu"
+ #   "r8188eu"
   ];
 
   # Disable power saving and USB autosuspend on 8188eu for reliable monitor mode and injection

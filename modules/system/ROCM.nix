@@ -43,7 +43,6 @@ lib.mkIf (settings.modules.system.rocm or false) {
     [
       "L+ /opt/rocm - - - - ${rocmEnv}"
       "f /dev/shm/looking-glass 0660 ${settings.user.username} kvm -"
-      "L+ /opt/rocm/hip - - - - ${pkgs.rocmPackages.clr}"
     ];
 
   fileSystems."/opt" = {

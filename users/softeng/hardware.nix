@@ -21,13 +21,13 @@
   # [CT500BX500SSD1] The Linux System Partition
   # lsblk -o NAME,UUID,FSTYPE,SIZE,MOUNTPOINT
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/5fd60cc2-b325-4f36-9a44-5b45299bf0a7";
+    device = "/dev/disk/by-uuid/6fb7e0d1-4dd2-402c-aed6-0d5edc3931b8";
     fsType = "xfs";
   };
 
   # [CT500BX500SSD1] The Boot Partition
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/C560-51F7";
+    device = "/dev/disk/by-uuid/F601-BB43";
     fsType = "vfat";
     options = [
       "fmask=0077"
@@ -35,32 +35,9 @@
     ];
   };
 
-  # [CT500BX500SSD1] Data Partition
-  fileSystems."/ssd100" = {
-    enable = true;
-    device = "/dev/disk/by-uuid/d7a6af5d-3e8c-4816-b4fd-306107bbd9bf";
-    # fsType = "ntfs-3g"; # if NTFS
-    fsType = "btrfs";
-    options = [
-      # With Option-by-Option Explanation
-      # This only for BTRFS
-      "defaults" # Enables default options: rw, suid, dev, exec, auto, nouser, and async.
-      "compress=zstd" # Btrfs only – enables compression using zstd algorithm (saves space and may improve performance).
-      "ssd" # Btrfs only – optimized for SSD seek behavior.
-      "discard=async" # Btrfs only – background TRIM to keep SSD performance high.
-      "nodev" # Don’t allow device files on this mount (security measure).
-
-      # For Both File System
-      "rw" # Mount the filesystem as read-write.
-      "nofail" # Don’t fail boot if this mount fails (useful for external or optional drives).
-      "exec" # Allow executing binaries from this mount.
-      "x-gvfs-show" # Makes the mount point visible in GNOME/Nautilus (GVFS). Optional aesthetic.
-    ];
-  };
-
   # My 500GB HDD Disk
   fileSystems."/hdd500" = {
-    enable = true;
+    enable = false;
     device = "/dev/disk/by-uuid/386568e5-b764-4b52-bd15-bca3408a3ce7";
     # fsType = "ntfs-3g"; # if NTFS
     fsType = "btrfs";

@@ -9,10 +9,10 @@ let
 in
 mkIf (settings.modules.camera.enable) {
   programs = {
-    droidcam.enable = true; # camera
+    droidcam.enable = false; # camera
   };
   environment.systemPackages = with pkgs; [
-    droidcam
-    guvcview
+   # droidcam
+    #guvcview
   ];
 }
