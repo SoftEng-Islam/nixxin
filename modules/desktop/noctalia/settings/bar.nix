@@ -14,16 +14,12 @@
       capsule_thickness = 0.75;
       center = [
         "nightlight"
-        "todo"
         "clock"
-        "notes"
-        "status"
       ];
       concave_edge_corners = true;
       contact_shadow = true;
       enabled = true;
       end = [
-        "widget"
         "tray"
         "clipboard"
         "network"
@@ -61,8 +57,6 @@
         "notifications"
         "network_rx"
         "network_tx"
-        "widget_2"
-        "cat"
       ];
       thickness = 48;
       widget_spacing = 8;
@@ -80,15 +74,12 @@
         capsule_thickness = 0.75;
         center = [
           "nightlight"
-          "todo"
           "clock"
-          "notes"
         ];
         concave_edge_corners = true;
         contact_shadow = true;
         enabled = true;
         end = [
-          "widget"
           "tray"
           "clipboard"
           "network"
@@ -122,7 +113,6 @@
           "launcher"
           "keyboard_layout"
           "workspaces"
-          "widget_2"
         ];
         thickness = 48;
         widget_spacing = 8;

@@ -29,7 +29,7 @@
     # noctalia msg clipboard-clear
     shared_gl_context = true; # startup-only; false isolates GPU contexts for broken drivers
     # lang                = "en"
-    # avatar_path         = "~/Pictures/avatar.png"
+    avatar_path = "~/Pictures/snowflake.svg";
     privacy = {
       mic_filter_regex = ""; # microphone app names to ignore in privacy indicators and OSD
       cam_filter_regex = ""; # camera app names to ignore in privacy indicators and OSD

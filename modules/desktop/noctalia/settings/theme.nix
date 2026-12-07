@@ -15,14 +15,11 @@
       enable_builtin_templates = true;
       enable_community_templates = true;
       builtin_ids = [
-        "btop"
         "gtk3"
         "gtk4"
         "hyprland"
         "qt"
-        "scroll"
         "starship"
-        "wezterm"
       ]; # opt-in; list ids with: noctalia theme --list-templates
       community_ids = [
         "antigravity"
@@ -41,10 +38,8 @@
         "obs"
         "siyuan"
         "papirus-icons"
-        "bat"
         "fzf"
         "glow"
-        "yazi"
       ]; # fetched from api.noctalia.dev/templates, cached locally
     };
 

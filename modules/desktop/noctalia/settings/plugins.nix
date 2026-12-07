@@ -19,7 +19,6 @@
       "dotnetrob/cat"
       "nikolaj-zwergius/iio_lock"
       "thepunkoff/pomodoro"
-      "mdj2812/mihomo-control"
       "dunarand/bookmarks"
       "samuelskovbakke/calculator-plus"
       "levi/warp"

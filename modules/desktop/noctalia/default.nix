@@ -15,6 +15,7 @@ with forge.lib;
   home-manager.users.${settings.user.username} = {
     imports = [
       inputs.noctalia.homeModules.default
+      # inputs.luciole.homeModules.default
     ];
     home.file = {
       "noctalia/captures/.keep".text = "";
@@ -55,5 +56,6 @@ with forge.lib;
     # Noctalia screenshot plugin needs this package
     hyprshot
     udiskie
+
   ];
 }
