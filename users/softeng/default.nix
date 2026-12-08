@@ -259,7 +259,7 @@ self: {
   modules.desktop.dconf.colorScheme = "prefer-dark";
   modules.desktop.dconf.icons.nameInDark = self.common.icons.nameInDark;
   # "small" or "small-plus" or "medium" or "large" or "extra-large"
-  modules.desktop.dconf.icons.icon_view_size = "extra-large"; # Set icons size for nautilus.
+
   modules.desktop.openrgb.enable = false;
 
   # [ desktop ] [ Hyprland ]
@@ -311,14 +311,11 @@ self: {
   modules.desktop.xwayland.enable = true; # keep enabled
   modules.desktop.keyring.enable = true; # keep enabled
 
+  modules.desktop.dconf.icons.icon_view_size = "extra-large";
+
   # [ desktop ] [file_manager]
-  modules.desktop.file_manager.default = "nautilus"; # [dolphin, nautilus, nemo, spacedrive, thunar]
-  modules.desktop.file_manager.mime = "org.gnome.Nautilus";
-  modules.desktop.file_manager.dolphin = false;
-  modules.desktop.file_manager.nautilus = true;
-  modules.desktop.file_manager.nemo = false;
-  modules.desktop.file_manager.spacedrive = false;
-  modules.desktop.file_manager.thunar = false;
+  modules.desktop.file_manager.default = "luciole";
+  modules.desktop.file_manager.mime = "dev.noctalia.luciole";
 
   # [ image_viewer ]
   modules.desktop.image_viewer.enable = true;
@@ -490,6 +487,8 @@ self: {
   # [ storage ]
   modules.storage.fstrim.enable = true;
   modules.storage.beesd.enable = false;
+  modules.storage.hdparm.enable = true;
+  modules.storage.hdparm.standbyTimeout = 120;
 
   # [ Notifications ]
   modules.notifications.dunst.enable = false;
@@ -806,10 +805,8 @@ self: {
       # - "io.bassi.Amberol"
       audioPlayer = "mpv";
 
-      # Default File Manager, Ex:
-      # - "org.gnome.Nautilus"
-      # - "thunar"
-      fileManager = "org.gnome.Nautilus";
+      # Default File Manager desktop ID, without the .desktop suffix.
+      fileManager = "dev.noctalia.luciole";
 
       # Default Programming Code Editor, Ex:
       # - "code"

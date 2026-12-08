@@ -51,6 +51,7 @@ in
     xdg.mimeApps = {
       enable = true;
       defaultApplications = {
+        "inode/directory" = "${settings.modules.desktop.xdg.defaults.fileManager}.desktop";
         "application/xhtml+xml" = browserDesktopEntry;
         "text/html" = browserDesktopEntry;
         "x-scheme-handler/about" = browserDesktopEntry;
@@ -232,10 +233,10 @@ in
         ];
 
         # Archives — file manager as fallback
-        "application/zip" = [ "org.gnome.Nautilus.desktop" ];
-        "application/x-tar" = [ "org.gnome.Nautilus.desktop" ];
-        "application/x-compressed-tar" = [ "org.gnome.Nautilus.desktop" ];
-        "application/x-7z-compressed" = [ "org.gnome.Nautilus.desktop" ];
+        "application/zip" = [ "dev.noctalia.luciole.desktop" ];
+        "application/x-tar" = [ "dev.noctalia.luciole.desktop" ];
+        "application/x-compressed-tar" = [ "dev.noctalia.luciole.desktop" ];
+        "application/x-7z-compressed" = [ "dev.noctalia.luciole.desktop" ];
       };
     };
   };

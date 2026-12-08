@@ -404,6 +404,26 @@
         "url": "https://api.github.com/repos/storytold/lightcraft/releases/tags/v0.21.1"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796659607,
+        "narHash": "sha256-TAhmg/WiFJJkyuunS8+KojiuU+8foAXAk9gMB3jIrBA=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "c77b56544f083f783dc72e7fe204a988965cea3e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "type": "github"
+      }
+    },
     "nix-cachyos-kernel": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -835,6 +855,7 @@
         "impermanence": "impermanence",
         "import-tree": "import-tree",
         "lightcraft-release": "lightcraft-release",
+        "luciole": "luciole",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixpkgs": "nixpkgs_4",

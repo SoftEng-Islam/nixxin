@@ -3,7 +3,7 @@
   ...
 }:
 {
-  programs.noctalia-greeter = {
+  services.displayManager.noctalia-greeter = {
     enable = true;
     settings = {
       # Session Name from `noctalia-greeter sessions` (picker label, not .desktop id).

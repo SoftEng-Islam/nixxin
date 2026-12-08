@@ -7,6 +7,7 @@ This guide covers common issues and their solutions when using Nixxin.
 ### Build Failures
 
 #### Issue: Configuration build fails
+
 ```bash
 error: build failed
 ```
@@ -14,26 +15,31 @@ error: build failed
 **Solutions:**
 
 1. Check syntax errors:
+
 ```bash
 nix-instantiate --eval configuration.nix
 ```
 
-2. Clean and rebuild:
+1. Clean and rebuild:
+
 ```bash
 sudo nixos-rebuild switch --upgrade
 ```
 
-3. Check for missing dependencies:
+1. Check for missing dependencies:
+
 ```bash
 nix flake check
 ```
 
 #### Issue: Out of date inputs
+
 ```bash
 error: input 'nixpkgs' is not a tree
 ```
 
 **Solution:**
+
 ```bash
 # Update flake inputs
 nix flake update
@@ -45,6 +51,7 @@ sudo nixos-rebuild switch
 ### Permission Issues
 
 #### Issue: Permission denied accessing files
+
 ```bash
 error: permission denied
 ```
@@ -52,16 +59,19 @@ error: permission denied
 **Solutions:**
 
 1. Fix ownership:
+
 ```bash
 sudo chown -R $USER:$USER ~/.config/nixxin
 ```
 
-2. Check sudo access:
+1. Check sudo access:
+
 ```bash
 sudo -v
 ```
 
-3. Verify file permissions:
+1. Verify file permissions:
+
 ```bash
 ls -la ~/.config/nixxin/
 ```
@@ -71,6 +81,7 @@ ls -la ~/.config/nixxin/
 ### Hyprland Issues
 
 #### Issue: Hyprland won't start
+
 ```bash
 error: Hyprland failed to start
 ```
@@ -78,25 +89,30 @@ error: Hyprland failed to start
 **Solutions:**
 
 1. Check GPU drivers:
+
 ```bash
 lspci | grep -i vga
 nvidia-smi  # For NVIDIA
 ```
 
-2. Verify configuration:
+1. Verify configuration:
+
 ```bash
 nixxin config-check desktop.hyprland
 ```
 
-3. Check logs:
+1. Check logs:
+
 ```bash
 journalctl -xe | grep -i hyprland
 ```
 
 #### Issue: Wayland applications not working
+
 **Solutions:**
 
 1. Install Wayland support:
+
 ```nix
 {
   desktop.hyprland = {
@@ -106,7 +122,8 @@ journalctl -xe | grep -i hyprland
 }
 ```
 
-2. Set environment variables:
+1. Set environment variables:
+
 ```bash
 export GDK_BACKEND=wayland
 export QT_QPA_PLATFORM=wayland
@@ -115,9 +132,11 @@ export QT_QPA_PLATFORM=wayland
 ### GNOME Issues
 
 #### Issue: GNOME extensions not loading
+
 **Solutions:**
 
 1. Enable extensions:
+
 ```nix
 {
   desktop.gnome = {
@@ -130,7 +149,8 @@ export QT_QPA_PLATFORM=wayland
 }
 ```
 
-2. Restart GNOME Shell:
+1. Restart GNOME Shell:
+
 ```bash
 Alt+F2, then enter "r"
 ```
@@ -140,9 +160,11 @@ Alt+F2, then enter "r"
 ### Steam Issues
 
 #### Issue: Steam won't launch games
+
 **Solutions:**
 
 1. Enable Steam with proper configuration:
+
 ```nix
 {
   gaming.steam = {
@@ -153,7 +175,8 @@ Alt+F2, then enter "r"
 }
 ```
 
-2. Check GPU drivers:
+1. Check GPU drivers:
+
 ```bash
 # NVIDIA
 nvidia-smi
@@ -165,23 +188,27 @@ radeontop
 intel_gpu_top
 ```
 
-3. Verify Proton:
+1. Verify Proton:
+
 ```bash
 # Check Proton versions
 ls ~/.steam/steam/steamapps/common/Proton\*/
 ```
 
 #### Issue: Performance issues in games
+
 **Solutions:**
 
 1. Enable Gamemode:
+
 ```nix
 {
   gaming.gamemode.enable = true;
 }
 ```
 
-2. Optimize kernel settings:
+1. Optimize kernel settings:
+
 ```nix
 {
   boot.kernel.sysctl = {
@@ -194,9 +221,11 @@ ls ~/.steam/steam/steamapps/common/Proton\*/
 ### Wine Issues
 
 #### Issue: Wine applications not working
+
 **Solutions:**
 
 1. Configure Wine properly:
+
 ```nix
 {
   gaming.wine = {
@@ -206,7 +235,8 @@ ls ~/.steam/steam/steamapps/common/Proton\*/
 }
 ```
 
-2. Set Wine prefix:
+1. Set Wine prefix:
+
 ```bash
 export WINEPREFIX=~/.wine
 winecfg
@@ -217,9 +247,11 @@ winecfg
 ### VSCode Issues
 
 #### Issue: VSCode extensions not installing
+
 **Solutions:**
 
 1. Configure VSCode extensions:
+
 ```nix
 {
   development.vscode = {
@@ -232,15 +264,18 @@ winecfg
 }
 ```
 
-2. Check marketplace access:
+1. Check marketplace access:
+
 ```bash
 code --list-extensions
 ```
 
 #### Issue: Remote development not working
+
 **Solutions:**
 
 1. Enable remote SSH:
+
 ```nix
 {
   development.vscode = {
@@ -250,7 +285,8 @@ code --list-extensions
 }
 ```
 
-2. Check SSH configuration:
+1. Check SSH configuration:
+
 ```bash
 ssh -T localhost
 ```
@@ -258,9 +294,11 @@ ssh -T localhost
 ### Docker Issues
 
 #### Issue: Docker daemon not running
+
 **Solutions:**
 
 1. Enable Docker service:
+
 ```nix
 {
   virtualisation.docker.enable = true;
@@ -268,23 +306,27 @@ ssh -T localhost
 }
 ```
 
-2. Start Docker manually:
+1. Start Docker manually:
+
 ```bash
 sudo systemctl start docker
 sudo systemctl enable docker
 ```
 
 #### Issue: Permission denied with Docker
+
 **Solutions:**
 
 1. Add user to docker group:
+
 ```nix
 {
   users.users.yourUser.extraGroups = ["docker"];
 }
 ```
 
-2. Rebuild and restart:
+1. Rebuild and restart:
+
 ```bash
 sudo nixos-rebuild switch
 newgrp docker
@@ -295,29 +337,35 @@ newgrp docker
 ### PulseAudio Issues
 
 #### Issue: No sound output
+
 **Solutions:**
 
 1. Check audio hardware:
+
 ```bash
 aplay -l
 arecord -l
 ```
 
-2. Restart PulseAudio:
+1. Restart PulseAudio:
+
 ```bash
 pulseaudio -k
 pulseaudio --start
 ```
 
-3. Check volume levels:
+1. Check volume levels:
+
 ```bash
 alsamixer
 ```
 
 #### Issue: Audio crackling/popping
+
 **Solutions:**
 
 1. Configure audio settings:
+
 ```nix
 {
   hardware.pulseaudio = {
@@ -330,7 +378,8 @@ alsamixer
 }
 ```
 
-2. Adjust buffer size:
+1. Adjust buffer size:
+
 ```bash
 # Edit /etc/pulse/daemon.conf
 default-fragments = 2
@@ -342,35 +391,42 @@ default-fragment-size-msec = 5
 ### WiFi Issues
 
 #### Issue: WiFi not connecting
+
 **Solutions:**
 
 1. Check WiFi hardware:
+
 ```bash
 lspci | grep -i network
 lsusb | grep -i wireless
 ```
 
-2. Enable NetworkManager:
+1. Enable NetworkManager:
+
 ```nix
 {
   networking.networkmanager.enable = true;
 }
 ```
 
-3. Restart network services:
+1. Restart network services:
+
 ```bash
 sudo systemctl restart NetworkManager
 ```
 
 #### Issue: Slow WiFi speeds
+
 **Solutions:**
 
 1. Update drivers:
+
 ```bash
 sudo nixos-rebuild switch --upgrade
 ```
 
-2. Configure power management:
+1. Configure power management:
+
 ```nix
 {
   powerManagement.enable = false;  # For WiFi stability
@@ -380,9 +436,11 @@ sudo nixos-rebuild switch --upgrade
 ### VPN Issues
 
 #### Issue: VPN connection fails
+
 **Solutions:**
 
 1. Configure VPN properly:
+
 ```nix
 {
   services.openvpn = {
@@ -397,7 +455,8 @@ sudo nixos-rebuild switch --upgrade
 }
 ```
 
-2. Check DNS settings:
+1. Check DNS settings:
+
 ```bash
 nslookup google.com
 ```
@@ -407,16 +466,19 @@ nslookup google.com
 ### System Slowdown
 
 #### Issue: System running slowly
+
 **Solutions:**
 
 1. Check system load:
+
 ```bash
 htop
 iotop
 nethogs
 ```
 
-2. Optimize swap:
+1. Optimize swap:
+
 ```nix
 {
   swapDevices = [{
@@ -426,7 +488,8 @@ nethogs
 }
 ```
 
-3. Enable zram:
+1. Enable zram:
+
 ```nix
 {
   zramSwap.enable = true;
@@ -437,21 +500,24 @@ nethogs
 ### High Memory Usage
 
 #### Issue: Memory usage too high
+
 **Solutions:**
 
 1. Check memory usage:
+
 ```bash
 free -h
 ps aux --sort=-%mem | head
 ```
 
-2. Optimize services:
+1. Optimize services:
+
 ```nix
 {
   services = {
     # Disable unused services
     printing.enable = false;
-    avahi.enable = false;
+    avahi.enable = true;
   };
 }
 ```

@@ -10,7 +10,6 @@ with forge.lib;
 {
   imports = [
     ./greeter.nix
-    ./luciole
   ];
 
   home-manager.users.${settings.user.username} = {
@@ -50,12 +49,8 @@ with forge.lib;
     ];
   };
   environment.systemPackages = with pkgs; [
-    # Noctalia Shell
-    # inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-
     # Noctalia screenshot plugin needs this package
     hyprshot
     udiskie
-
   ];
 }

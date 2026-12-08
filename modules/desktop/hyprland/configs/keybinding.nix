@@ -23,19 +23,6 @@ let
     ];
   };
 
-  defaultFileManager = settings.modules.desktop.file_manager.default;
-  fileManagerExec =
-    if (defaultFileManager == "nautilus") then
-      "GDK_BACKEND=wayland XDG_CURRENT_DESKTOP=GNOME ${pkgs.nautilus}/bin/nautilus --no-desktop --new-window > /dev/null 2>&1 &"
-    else if (defaultFileManager == "nemo") then
-      "${pkgs.nemo}/bin/nemo"
-    else if (defaultFileManager == "thunar") then
-      "${pkgs.xfce.thunar}/bin/thunar"
-    else if (defaultFileManager == "dolphin") then
-      "${pkgs.kdePackages.dolphin}/bin/dolphin"
-    else
-      null;
-
 in
 {
   bind = [
@@ -46,7 +33,7 @@ in
     (m "W" "hl.dsp.exec_cmd(\"${settings.modules.desktop.xdg.defaults.webBrowser}\")")
 
     # File Manager
-    (m "E" "hl.dsp.exec_cmd(\"${fileManagerExec}\")")
+    (m "E" "hl.dsp.exec_cmd(\"luciole\")")
 
     # PC Resources monitor
     (m "R" "hl.dsp.exec_cmd(\"${pkgs.mission-center}/bin/missioncenter\")")
@@ -70,7 +57,7 @@ in
     (m "CTRL + K" "hl.dsp.exec_cmd(\"hyprctl kill\")")
     (m "CTRL + L" "hl.dsp.exit()")
     (m "CTRL + P" "hl.dsp.exec_cmd(\"${pkgs.pavucontrol}/bin/pavucontrol\")")
-    (m "CTRL + R" "hl.dsp.exec_cmd(\"hyprctl reload && rm -rf ~/.cache/thumbnails/* && nautilus -q\")")
+    (m "CTRL + R" "hl.dsp.exec_cmd(\"hyprctl reload && rm -rf ~/.cache/thumbnails/*\")")
 
     # ----------------------- #
     # ---- $main + F1:F12 ---- #

@@ -1,4 +1,22 @@
-{ settings, pkgs, ... }: {
+{
+  settings,
+  pkgs,
+  lib,
+  ...
+}:
+{
+  systemd.services.hdparm-sdb-standby = lib.mkIf (settings.modules.storage.hdparm.enable or false) {
+    description = "Configure standby timeout for /dev/sdb";
+    wantedBy = [ "multi-user.target" ];
+    wants = [ "systemd-udev-settle.service" ];
+    after = [ "systemd-udev-settle.service" ];
+    unitConfig.ConditionPathExists = "/dev/sdb";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.hdparm}/bin/hdparm -S ${toString settings.modules.storage.hdparm.standbyTimeout} /dev/sdb";
+    };
+  };
+
   # imports = [ ./beesd.nix ];
   # ------------------------------------------------
   # ---- Storage Configuration

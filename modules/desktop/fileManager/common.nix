@@ -8,15 +8,14 @@ let
   fm_settings = settings.modules.desktop.file_manager.mime;
 in
 {
-  # Required by gnome file managers
   programs.gnome-disks.enable = true;
 
-  services.tumbler.enable = true; # thumbnailer service for nautilus and thunar
+  services.tumbler.enable = true; # Thumbnail service for file managers
 
   services.udisks2.enable = true;
   services.devmon.enable = true;
-  services.gvfs.enable = true; # Mount, trash, and other functionalities
-  services.gvfs.package = pkgs.gnome.gvfs;
+
+  # services.gvfs.package = pkgs.gnome.gvfs;
 
   # helps with GIO-based file access
   services.gnome.glib-networking.enable = true;
@@ -31,7 +30,7 @@ in
   ];
 
   xdg = {
-    # fix opening terminal for nemo / thunar by using xdg-terminal-exec spec
+    # Use the configured terminal for applications that request one.
     terminal-exec = {
       enable = true;
       settings = {

@@ -37,7 +37,7 @@
       "blender"
       "zen"
       "Waydroid"
-      "org.gnome.Nautilus"
+      "dev.noctalia.luciole"
     ]; # e.g. ["firefox", "code", "kitty"]
   };
 }
