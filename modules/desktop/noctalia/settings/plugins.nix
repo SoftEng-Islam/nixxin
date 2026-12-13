@@ -98,9 +98,4 @@
       panel_position = "center";
     };
   };
-  widget = {
-    udiskie = {
-      type = "aristides/udiskie:bar";
-    };
-  };
 }

@@ -8,7 +8,7 @@
     background_opacity = 0.63999998569488525;
     border_width = 6.0;
     cross_axis_padding = 15;
-    enabled = true;
+    enabled = false;
     icon_size = 41;
     inactive_opacity = 0.75;
     inactive_scale = 0.90000000000000002;

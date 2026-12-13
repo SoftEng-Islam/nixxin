@@ -3,10 +3,10 @@
     main = {
       auto_hide = false;
       background_opacity = 0.50;
-      border = "outline";
+      border = "outline_variant";
       border_width = 0.0;
       capsule = true;
-      capsule_fill = "surface_variant";
+      capsule_fill = "surface_container";
       capsule_group = [ ];
       capsule_opacity = 0.90;
       capsule_padding = 9.0;
@@ -62,16 +62,16 @@
       widget_spacing = 8;
       monitor.DP-1 = {
         auto_hide = false;
-        background_opacity = 0.56000000238418579;
-        border = "outline";
+        background_opacity = 0.56;
+        border = "outline_variant";
         border_width = 0.0;
         capsule = true;
-        capsule_fill = "surface_variant";
+        capsule_fill = "surface_container";
         capsule_group = [ ];
         capsule_opacity = 0.89999997615814209;
-        capsule_padding = 6.0;
+        capsule_padding = 8.0;
         capsule_radius = 12.0;
-        capsule_thickness = 0.75;
+        capsule_thickness = 0.70;
         center = [
           "nightlight"
           "clock"
@@ -89,23 +89,22 @@
           "session"
         ];
         font_family = "JetBrains Mono";
-        font_scale = 1.1499999761581421;
-        font_weight = 300;
+        font_scale = 1.0;
         hover_highlight = true;
         layer = "top";
-        margin_edge = 15;
-        margin_ends = 12;
-        margin_opposite_edge = 10;
+        margin_edge = 10;
+        margin_ends = 10;
+        margin_opposite_edge = 0;
         match = "DP-1";
-        padding = 21;
+        padding = 8;
         panel_overlap = 1;
-        radius = 29;
+        radius = 10;
         radius_bottom_left = 29;
         radius_bottom_right = 29;
         radius_top_left = 29;
         radius_top_right = 29;
         reserve_space = true;
-        scale = 1.2000000476837158;
+        scale = 1.2;
         shadow = true;
         show_on_workspace_switch = true;
         smart_auto_hide = false;
@@ -114,7 +113,7 @@
           "keyboard_layout"
           "workspaces"
         ];
-        thickness = 48;
+        thickness = 35;
         widget_spacing = 8;
       };
     };
