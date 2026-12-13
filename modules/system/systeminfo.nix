@@ -110,6 +110,86 @@
         "break"
         {
           type = "custom";
+          key = "󰢮  Hardware and firmware";
+        }
+        {
+          type = "host";
+          key = "Hardware Vendor";
+          keyColor = "Magenta";
+          format = "{5}";
+        }
+        {
+          type = "host";
+          key = "Hardware Model";
+          format = "{2}";
+        }
+        {
+          type = "host";
+          key = "Hardware Version";
+          format = "{3}";
+        }
+        {
+          type = "bios";
+          key = "Firmware Version";
+          keyColor = "Magenta";
+          format = "{4}";
+        }
+        {
+          type = "command";
+          shell = "${pkgs.python3}/bin/python3";
+          param = "-c";
+          text = ''
+            from datetime import date
+            from pathlib import Path
+
+            month, day, year = map(int, Path("/sys/class/dmi/id/bios_date").read_text().strip().split("/"))
+            print(date(year, month, day).strftime("%a %Y-%m-%d"))
+          '';
+          key = "Firmware Date";
+          format = "{result}";
+        }
+        {
+          type = "command";
+          shell = "${pkgs.python3}/bin/python3";
+          param = "-c";
+          text = ''
+            from calendar import monthrange
+            from datetime import date
+            from pathlib import Path
+
+            month, day, year = map(int, Path("/sys/class/dmi/id/bios_date").read_text().strip().split("/"))
+            firmware_date = date(year, month, day)
+            today = date.today()
+            years = today.year - firmware_date.year
+            anniversary_day = min(firmware_date.day, monthrange(firmware_date.year + years, firmware_date.month)[1])
+            anniversary = date(firmware_date.year + years, firmware_date.month, anniversary_day)
+            if anniversary > today:
+                years -= 1
+                anniversary_day = min(firmware_date.day, monthrange(firmware_date.year + years, firmware_date.month)[1])
+                anniversary = date(firmware_date.year + years, firmware_date.month, anniversary_day)
+
+            months = 0
+            cursor = anniversary
+            while months < 11:
+                next_month = cursor.month % 12 + 1
+                next_year = cursor.year + (cursor.month == 12)
+                next_day = min(firmware_date.day, monthrange(next_year, next_month)[1])
+                next_date = date(next_year, next_month, next_day)
+                if next_date > today:
+                    break
+                cursor = next_date
+                months += 1
+
+            weeks, days = divmod((today - cursor).days, 7)
+            print(f"{years}y {months}month {weeks}w {days}d")
+          '';
+          key = "Firmware Age";
+          keyColor = "Magenta";
+          format = "{result}";
+        }
+        "break"
+        {
+          type = "custom";
           key = "  Attached storage";
         }
         {

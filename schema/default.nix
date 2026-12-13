@@ -369,7 +369,6 @@ self: {
   modules.desktop.dconf.icons.icon_view_size = "extra-large";
 
   # [ desktop ] [file_manager]
-
   modules.desktop.file_manager.default = "luciole";
   modules.desktop.file_manager.mime = "dev.noctalia.luciole";
 

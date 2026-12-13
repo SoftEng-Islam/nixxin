@@ -29,6 +29,19 @@ with forge.lib;
     };
     programs.noctalia = {
       enable = true;
+      # nixos-26.05 still provides libqalculate 5.10.0, whose Calculator
+      # destructor can segfault in GMP; use the upstream-fixed 5.11.0 here.
+      package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+        libqalculate = pkgs.libqalculate.overrideAttrs (_: {
+          version = "5.11.0";
+          src = pkgs.fetchFromGitHub {
+            owner = "qalculate";
+            repo = "libqalculate";
+            rev = "v5.11.0";
+            hash = "sha256-lwA2faLYUb02FL9lOX+vuv/8pfKbkHWRlS1VnrV+sk4=";
+          };
+        });
+      };
       settings = (
         importDir ./settings {
           inherit

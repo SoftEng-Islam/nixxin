@@ -22,6 +22,12 @@
 
     follow_mouse = 1;
     mouse_refocus = false;
+
+    touchpad = {
+      natural_scroll = settings.common.mouse.naturalScroll;
+      disable_while_typing = true;
+    };
+
     repeat_delay = 200;
     repeat_rate = 40;
     numlock_by_default = true;

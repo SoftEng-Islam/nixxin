@@ -2,6 +2,7 @@
   settings,
   pkgs,
   config,
+  lib,
   ...
 }:
 let
@@ -9,10 +10,33 @@ let
   hostSystem = pkgs.stdenv.hostPlatform.system;
   nixpkgsExpr = "let flake = builtins.getFlake \"${flakePath}\"; in import flake.inputs.nixpkgs.outPath { system = \"${hostSystem}\"; }";
   nixFormatter = "nixfmt";
+  vscodeSettingsPath = "${settings.HOME}/.config/Code/User/settings.json";
+  vscodeSettingsSource =
+    config.home-manager.users.${settings.user.username}.home.file.${vscodeSettingsPath}.source;
 in
 {
   programs.vscode.defaultEditor = true;
   home-manager.users.${settings.user.username} = {
+    home.file.${vscodeSettingsPath}.enable = lib.mkForce false;
+    home.activation.vscodeMutableSettings = {
+      after = [ "linkGeneration" ];
+      before = [ ];
+      data = ''
+        settings_file="${vscodeSettingsPath}"
+        settings_source="${vscodeSettingsSource}"
+        mkdir -p "$(dirname "$settings_file")"
+
+        if [ -L "$settings_file" ]; then
+          temp_file="$(mktemp "''${settings_file}.XXXXXX")"
+          cp -- "$settings_file" "$temp_file"
+          chmod 644 "$temp_file"
+          mv -f "$temp_file" "$settings_file"
+        elif [ ! -e "$settings_file" ]; then
+          install -Dm644 "$settings_source" "$settings_file"
+        fi
+      '';
+    };
+
     programs.vscode = {
       enable = true;
 
@@ -567,7 +591,7 @@ in
           "terminal.integrated.fontLigatures.enabled" = true;
           "terminal.integrated.fontSize" = 14;
           "terminal.integrated.fontWeight" = "bold";
-          "terminal.integrated.gpuAcceleration" = "on";
+          "terminal.integrated.gpuAcceleration" = "off";
           "terminal.integrated.scrollback" = 5000;
           "terminal.integrated.smoothScrolling" = true;
           "terminal.integrated.tabs.enabled" = false;

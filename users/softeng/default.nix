@@ -9,7 +9,7 @@ self: {
 
   system.hostName = "nixxin";
   system.architecture = "x86_64-linux";
-  system.kernel = pkgs.cachyosKernels.linux-cachyos-latest-lto-x86_64-v3;
+  system.kernel = pkgs.cachyosKernels.linux-cachyos-bore-lto-x86_64-v3;
 
   # ----------------------------------------------
   # ---- System / Home / Common (added to match schema/default.nix)
@@ -116,7 +116,7 @@ self: {
   modules.networking.enable = true;
   modules.notifications.enable = true;
   modules.office.enable = true;
-  modules.overclock.enable = true;
+  modules.overclock.enable = false;
   modules.pkgs.enable = true;
   modules.power.enable = true;
   modules.printing.enable = true;
@@ -434,8 +434,8 @@ self: {
   # [ Power ]
   modules.power.powerManagement.enable = true;
   modules.power.powerManagement.powertop = false;
-  # Often used values: "schedutil", "ondemand", "powersave", "performance"
-  modules.power.powerManagement.cpuFreqGovernor = "performance";
+  # Let the CPU scale dynamically and preserve the APU's shared power budget.
+  modules.power.powerManagement.cpuFreqGovernor = "schedutil";
   # modules.power.powerManagement.cpufreq.min = 1900000; # 1.9GHz
   # modules.power.powerManagement.cpufreq.max = 3900000; # 3.9GHz
   modules.power.auto-cpufreq.enable = false;
@@ -445,10 +445,6 @@ self: {
   modules.power.tlp.enable = false; # TLP is not recommended for desktops
   modules.power.boot.kernelModules = [
     "acpi_cpufreq" # ACPI CPU frequency scaling driver
-    "cpufreq_performance"
-    # "cpufreq_powersave"
-    # "cpufreq_ondemand"
-    # "cpufreq_conservative"
   ];
 
   # [ Recording ]
@@ -541,38 +537,12 @@ self: {
   };
   # [ kernelParams ]
   modules.system.boot.kernelParams = [
-    # ----------------------------------------------
-    # To figure out the connector names, execute the following command while your monitors are connected:
-    # head /sys/class/drm/*/status
-    "video=HDMI-A-1:2560x1440@144"
-    "video=DP-1:1920x1080@60"
-    # ----------------------------------------------
-
-    # AMD GPU optimizations
-
-    # --- MEMORY TUNING ---
-    # --- MEMORY TUNING (Based on 16GB Total RAM / 4GB Dedicated VRAM) ---
-    # Configure TTM pages limit: 4GB dynamic memory for the GPU
-    "ttm.pages_limit=1048576"
-
-    # Optimize VM fragment handling for APU
-    "amdgpu.vm_fragment_size=9"
-
-    # --- PERFORMANCE & STABILITY ---
-    # PCIe ASPM (Active State Power Management) can cause instability with some GPUs
-    # Global "pcie_aspm=off" below already covers the GPU's PCIe link, so the
-    # GPU-specific "amdgpu.aspm=0" was redundant and has been removed.
-    "pcie_aspm=off" # Disable ASPM globally for all PCIe devices
-
-    # AMD GPU display and features
-    "amdgpu.vm_update_mode=3" # Use CPU for page table updates (best for APUs)
+    # Leave APU memory management, PCIe power management, and performance
+    # features at their kernel defaults; these overrides are hardware-specific.
     "amdgpu.modeset=1" # Enable kernel mode setting (required)
     "amdgpu.dc=1" # Enable Display Core driver (required for modern features)
-    "amdgpu.ppfeaturemask=0xffffffff" # Enable all PowerPlay features
+    # "amdgpu.ppfeaturemask=0xffffffff" # Expose AMDGPU power features for LACT overdrive controls
     "amdgpu.audio=0" # Disable HDMI/DP audio if not using it
-    "amdgpu.exp_hw_support=1"
-    "amdgpu.gttsize=8192"
-    "amdgpu.gfxoff=0"
 
     # --- CPU PERFORMANCE (Ryzen 5 3400G - Zen+) ---
     # amd_pstate cannot load on this CPU: family 17h models 0x10-0x2F (this
@@ -580,65 +550,52 @@ self: {
     # check. acpi-cpufreq (below, in kernelModules) is the only valid driver.
 
     # --- SYSTEM OPTIMIZATION ---
-    "audit=0" # Disable audit system for performance
+    # "audit=0" # Disable audit system for performance
     "random.trust_cpu=on" # Trust CPU's RNG for faster boot
-    "tsc=reliable" # Use TSC as reliable clocksource
-    "clocksource=tsc" # Force TSC clocksource
-    "no_timer_check" # Skip timer check for faster boot
-    "mitigations=off"
+    # "tsc=reliable" # Use TSC as reliable clocksource
+    # "clocksource=tsc" # Force TSC clocksource
+    # "no_timer_check" # Skip timer check for faster boot
 
     # --- VIRTUALIZATION ---
-    "iommu=pt" # Passthrough mode for IOMMU (better VM performance)
-    "amd_iommu=on" # Enable AMD IOMMU
+    # "iommu=pt" # Passthrough mode for IOMMU (better VM performance)
+    # "amd_iommu=on" # Enable AMD IOMMU
 
     # --- USB & POWER ---
     "usbcore.autosuspend=-1" # Disable USB autosuspend
 
     # --- BOOT OPTIMIZATION ---
-    "noresume" # Disable hibernate resume (faster boot)
-    "fbcon=nodefer" # Prevent blanking during boot
-    "vt.global_cursor_default=0" # Hide cursor for cleaner boot
-    "logo.nologo" # Disable kernel logo
+    # "noresume" # Disable hibernate resume (faster boot)
+    # "fbcon=nodefer" # Prevent blanking during boot
+    # "vt.global_cursor_default=0" # Hide cursor for cleaner boot
+    # "logo.nologo" # Disable kernel logo
 
     # --- SCHEDULER & THREADING ---
-    "skew_tick=1" # Reduce timer interrupt clustering
-    "threadirqs" # Thread IRQs for better real-time performance
+    # "skew_tick=1" # Reduce timer interrupt clustering
+    # "threadirqs" # Thread IRQs for better real-time performance
     # PENDING CHECK: only effective if this kernel was built with
     # CONFIG_PREEMPT_DYNAMIC. customKernel sets preemptType = "full", which
     # usually bakes a *static* full-preempt kernel — if so, this param is
     # inert. Run `zcat /proc/config.gz | grep PREEMPT` and drop this line
     # if PREEMPT_DYNAMIC isn't set.
-    "preempt=full" # Full preemption (lower latency)
-    "smt=on" # Enable simultaneous multithreading (8 threads)
-
-    # --- CPU FREQUENCY ---
-    # One of three places setting the same governor (also: performanceGovernor
-    # in the kernel build override, and the cpufreq_performance module below).
-    # Harmless stacked, kept as-is.
-    "cpufreq.default_governor=performance" # Performance governor for desktops
-    "processor.ignore_ppc=1" # Ignore processor performance control limits
+    # "preempt=full" # Full preemption (lower latency)
+    # "smt=on" # Enable simultaneous multithreading (8 threads)
 
     # --- SECURITY & MONITORING ---
-    "tpm.disable_pcr_integrity=1" # Disable TPM PCR integrity checking
-    "msr.allow_writes=on" # Allow MSR writes for overclocking tools
-    "nowatchdog" # Disable hardware watchdog
-    "nosoftlockup" # Disable soft lockup detection
+    # "tpm.disable_pcr_integrity=1" # Disable TPM PCR integrity checking
+    # "nowatchdog" # Disable hardware watchdog
+    # "nosoftlockup" # Disable soft lockup detection
 
     # --- MEMORY & WORKQUEUE ---
-    "page_alloc.shuffle=1" # Randomize page allocator freelists (security + performance)
-    "workqueue.power_efficient=false" # Disable power-efficient workqueues for performance
+    # "page_alloc.shuffle=1" # Randomize page allocator freelists (security + performance)
+    # "workqueue.power_efficient=false" # Disable power-efficient workqueues for performance
 
     # --- OTHER ---
-    "lockdown=off" # Allow kernel tuning and eBPF tracing
+    # "lockdown=off" # Allow kernel tuning and eBPF tracing
   ];
   # [ kernelModules ]
   modules.system.boot.kernelModules = [
     # CPU Frequency Scaling
     "acpi-cpufreq" # ACPI-based CPU frequency driver — the only valid one for this CPU (amd_pstate unsupported)
-    # PENDING CHECK: run `lsmod | grep cpufreq_performance` after boot. If
-    # it's not listed, the governor is compiled into this kernel rather than
-    # modular, and this line is a silent no-op — safe to remove then.
-    "cpufreq_performance" # Performance governor module
 
     # CPU Monitoring
     "k10temp" # AMD Family 10h+ temperature sensor (works for Zen+)

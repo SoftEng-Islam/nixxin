@@ -117,6 +117,7 @@ in
       # cache.nixos.org is included by NixOS default; Noctalia and WezTerm
       # caches are appended in their respective modules.
       extra-substituters = [
+        "https://cache.lantian.pub/lantian"
         "https://nix-community.cachix.org"
         "https://hyprland.cachix.org"
         "https://nixpkgs-python.cachix.org"
@@ -125,6 +126,7 @@ in
       ];
 
       extra-trusted-public-keys = [
+        "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
         "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "nixpkgs-wayland.cachix.org-1:3lwxaILxMRkVhehr5StQprHdEo4IrE8sRho9R9HOLYA="

@@ -177,6 +177,12 @@ in
     (m "CTRL + ALT + Right" "hl.dsp.window.move({ workspace = \"r+1\", follow = true })")
     (m "CTRL + ALT + Left" "hl.dsp.window.move({ workspace = \"r-1\", follow = true })")
 
+    # Focus an adjacent monitor.
+    (m "SHIFT + left" "hl.dsp.exec_cmd(\"hyprctl dispatch focusmonitor l\")")
+    (m "SHIFT + right" "hl.dsp.exec_cmd(\"hyprctl dispatch focusmonitor r\")")
+    (m "SHIFT + up" "hl.dsp.exec_cmd(\"hyprctl dispatch focusmonitor u\")")
+    (m "SHIFT + down" "hl.dsp.exec_cmd(\"hyprctl dispatch focusmonitor d\")")
+
     # --------------------------------------- #
     # ---- Window Shortcuts and Actions ---- #
     # --------------------------------------- #
@@ -197,7 +203,7 @@ in
     # ------------------------- #
     (m "mouse_down" "hl.dsp.focus({ workspace = \"r-1\" })")
     (m "mouse_up" "hl.dsp.focus({ workspace = \"r+1\" })")
-    (m "mouse:274" "hl.dsp.window.close()")
+    (k "mouse:274" "hl.dsp.window.close()")
     (m "mouse:272" "hl.dsp.window.drag()")
     (m "mouse:273" "hl.dsp.window.resize()")
 

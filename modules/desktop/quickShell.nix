@@ -11,7 +11,33 @@
   home-manager.users.${settings.user.username} = {
     xdg.configFile = {
       "quickshell/overview" = {
-        source = inputs.quickshell-overview;
+        source = pkgs.applyPatches {
+          name = "quickshell-overview";
+          src = inputs.quickshell-overview;
+          patches = [
+            (builtins.toFile "quickshell-overview-fix-process-references.patch" ''
+              diff --git a/services/HyprlandData.qml b/services/HyprlandData.qml
+              --- a/services/HyprlandData.qml
+              +++ b/services/HyprlandData.qml
+              @@ -285,6 +285,6 @@
+                               if (root.pendingWorkspacesUpdate) {
+                                   root.pendingWorkspacesUpdate = false;
+              -                    root.getWorkspaces.running = true;
+              +                    getWorkspaces.running = true;
+                               }
+                           }
+                       }
+              @@ -305,6 +305,6 @@
+                               if (root.pendingActiveWorkspaceUpdate) {
+                                   root.pendingActiveWorkspaceUpdate = false;
+              -                    root.getActiveWorkspace.running = true;
+              +                    getActiveWorkspace.running = true;
+                               }
+                           }
+                       }
+            '')
+          ];
+        };
         recursive = true;
       };
 

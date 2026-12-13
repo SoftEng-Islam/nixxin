@@ -17,27 +17,13 @@ let
   _system = settings.modules.system;
   quietBoot = _system.boot.quietBoot or true;
 
-  # Base: bore-lto-x86_64-v3 (matches the AMD Ryzen 5 3400G's AVX2/FMA/BMI2
-  # feature set — no AVX-512, so v4/zen4 are off the table).
-  # Overridden below for performanceGovernor + bbr3, neither of which is
-  # in the prebuilt package, so this always compiles locally regardless
-  # of variant/cache — that's the cost of these two knobs specifically.
-  customKernel = settings.system.kernel.override {
-    cpusched = "bore"; # Excellent for desktop snappiness
-    hzTicks = "1000"; # default; kept explicit for clarity
-    performanceGovernor = true; # Forces the CPU to stay at its higher clock speeds
-    bbr3 = true; # Improved network congestion control (better web/gaming)
-    hugepage = "always"; # default; kept explicit for clarity
-    preemptType = "full"; # default; kept explicit for clarity
-    tickrate = "full"; # default; kept explicit for clarity
-    # acpiCall = true;
-  };
-
   # Load the helper functions from the nix-cachyos-kernel flake.
   helpers = pkgs.callPackage "${inputs.nix-cachyos-kernel.outPath}/helpers.nix" { };
 
-  # Generate the kernel package set and apply the LTO out-of-tree-module fix.
-  customKernelPackages = helpers.kernelModuleLLVMOverride (pkgs.linuxKernel.packagesFor customKernel);
+  # Use the upstream BORE/LTO/x86_64-v3 build so Nix can substitute it instead
+  # of compiling a customized kernel locally.
+  kernelPackages =
+    helpers.kernelModuleLLVMOverride (pkgs.linuxKernel.packagesFor settings.system.kernel);
 in
 {
 
@@ -45,7 +31,7 @@ in
   # ---- Boot Configuration
   # ------------------------------------------------
   boot = {
-    kernelPackages = customKernelPackages;
+    kernelPackages = kernelPackages;
     # tmp.cleanOnBoot = true;
     supportedFilesystems = [
       "btrfs"
@@ -129,10 +115,6 @@ in
     kernelParams =
       _system.boot.kernelParams
       ++ [
-        # Disable various mitigations (l1tf=off, retbleed=off, noibpb, nopti
-        # are all redundant when mitigations=off is set)
-        "mitigations=off"
-
         # ---- Networking ---- #
         # Use legacy network interface names (eth0, wlan0, etc.)
         "net.ifnames=0"
@@ -238,6 +220,8 @@ in
     enable = true;
     mouse.accelSpeed = builtins.toString settings.common.mouse.sensitivity; # Slow down mouse
     mouse.accelProfile = "${settings.common.mouse.accelProfile}"; # flat profile is more predictable for fast mice
+    mouse.naturalScrolling = settings.common.mouse.naturalScroll;
+    touchpad.naturalScrolling = settings.common.mouse.naturalScroll;
   };
 
   # The General Purpose Mouse daemon, which enables mouse support in virtual consoles.
