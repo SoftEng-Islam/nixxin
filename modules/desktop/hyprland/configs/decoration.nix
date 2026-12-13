@@ -1,3 +1,7 @@
+{ settings, ... }:
+let
+  hyprland = settings.modules.desktop.hyprland;
+in
 {
   config = {
     general = {
@@ -16,14 +20,15 @@
     };
 
     decoration = {
-      rounding = 25;
+      rounding = hyprland.rounding;
+      dim_inactive = hyprland.dim_inactive;
       shadow = {
-        enabled = false;
+        enabled = hyprland.shadow.enable;
         range = 20;
         render_power = 1;
       };
       blur = {
-        enabled = true;
+        enabled = hyprland.blur.enable;
         size = 4;
         passes = 2;
         new_optimizations = true;

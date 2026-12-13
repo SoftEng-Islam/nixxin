@@ -274,15 +274,12 @@ self: {
   # Options: "fast" (best perf) | "medium" (balanced) | "slow" (eye candy)
   modules.desktop.hyprland.animationSpeed = "medium"; # Balanced performance
 
-  # Blur: Keep enabled but optimized (size=3, passes=1 in decoration.nix)
-  # Set to false if you need maximum FPS in games
-  modules.desktop.hyprland.blur.enable = true;
+  # Disable blur to reduce compositing load on the integrated Vega 11 GPU.
+  modules.desktop.hyprland.blur.enable = false;
 
   modules.desktop.hyprland.opacity = 1.0; # The windows Opacity
 
-  # Shadows: Enabled with reduced range (15 instead of default 20)
-  # Minimal performance impact with current settings
-  modules.desktop.hyprland.shadow.enable = true;
+  modules.desktop.hyprland.shadow.enable = false;
 
   # Rounding: 15 is fine, minimal GPU impact
   modules.desktop.hyprland.rounding = 15;
@@ -291,8 +288,7 @@ self: {
   modules.desktop.hyprland.border.active.color = self.common.primaryColor;
   modules.desktop.hyprland.border.size = 4;
 
-  # Dim inactive: Helps focus but adds slight GPU work
-  modules.desktop.hyprland.dim_inactive = true;
+  modules.desktop.hyprland.dim_inactive = false;
 
   # ╔═══════════════════════════════════════════════════════════════════════╗
   # ║                         PLUGIN CONFIGURATION                          ║
