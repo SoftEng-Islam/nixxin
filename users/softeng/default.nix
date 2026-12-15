@@ -74,7 +74,7 @@ self: {
   common.cpu.arch = "amd64"; # "amd64" or "aarch64"
   common.cpu.intel = false; # Set true if you have Intel CPU, and false if you have AMD CPU.
   common.cpu.amd = true; # Set true if you have AMD CPU, and false if you have Intel CPU.
-  common.cpu.zen = false; # Set true if you have AMD Zen CPU, and false if you have non-Zen AMD CPU.
+  common.cpu.zen = true; # Set true if you have AMD Zen CPU, and false if you have non-Zen AMD CPU.
   common.cpu.ryzen = true; # Set true if you have AMD Ryzen CPU, and false if you have non-Ryzen AMD CPU
   common.cpu.ryzenMobile = false; # Set true if you have AMD Ryzen Mobile CPU, and false if you have non-Ryzen Mobile AMD CPU
   common.cpu.amdGPU = true; # Set true if you have AMD GPU, and false if you have non-AMD GPU.
@@ -537,7 +537,7 @@ self: {
     # features at their kernel defaults; these overrides are hardware-specific.
     "amdgpu.modeset=1" # Enable kernel mode setting (required)
     "amdgpu.dc=1" # Enable Display Core driver (required for modern features)
-    # "amdgpu.ppfeaturemask=0xffffffff" # Expose AMDGPU power features for LACT overdrive controls
+    "amdgpu.ppfeaturemask=0xfff77fff" # [0xfff77fff|0xfff73fff] Expose AMDGPU power features for LACT overdrive controls
     "amdgpu.audio=0" # Disable HDMI/DP audio if not using it
 
     # --- CPU PERFORMANCE (Ryzen 5 3400G - Zen+) ---
@@ -553,7 +553,7 @@ self: {
     # "no_timer_check" # Skip timer check for faster boot
 
     # --- VIRTUALIZATION ---
-    # "iommu=pt" # Passthrough mode for IOMMU (better VM performance)
+    "iommu=pt" # Passthrough mode for IOMMU (avoids DMA remapping overhead on host devices)
     # "amd_iommu=on" # Enable AMD IOMMU
 
     # --- USB & POWER ---

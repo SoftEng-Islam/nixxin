@@ -127,10 +127,10 @@
   #   ACTION=="add|change", KERNEL=="nvme[0-9]n[0-9]", ATTR{queue/scheduler}="none"
   # '';
 
-  #SATA SSD or HDD (bfq is a legitimate pick for smoother multitasking):
+  # SATA SSD (mq-deadline for lower overhead) vs HDD (bfq for smoother multitasking + spin-down):
   services.udev.extraRules = ''
-    ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/scheduler}="bfq"
-    ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="1", RUN+="${pkgs.hdparm}/bin/hdparm -B 127 -S 120 /dev/%k"
+    ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
+    ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq", RUN+="${pkgs.hdparm}/bin/hdparm -B 127 -S 120 /dev/%k"
   '';
 
   # To enable aggressive power management and spin-down for mechanical HDDs, you can use the following udev rule. This rule applies only to devices that are identified as rotational (i.e., mechanical hard drives) and sets the APM level to 127 (aggressive power management) and the standby timeout to 120 seconds (2 minutes). Adjust the values as needed for your specific use case.
