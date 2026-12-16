@@ -13,7 +13,7 @@ let
     (optional editors.kiro.enable ./kiro.nix)
     (optional editors.vscode.enable ./vscode.nix)
     (optional editors.webstorm.enable ./webstorm.nix)
-    (optional editors.windsurf.enable ./windsurf.nix)
+    (optional editors.devin.enable ./devin.nix)
     (optional editors.zed-editor.enable ./zed-editor.nix)
     (optional editors.codex.enable ./codex.nix)
   ];

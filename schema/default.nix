@@ -331,7 +331,7 @@ self: {
   modules.development.editors.webstorm.enable = false;
   modules.development.editors.antigravity.enable = true;
   modules.development.editors.cursor.enable = false;
-  modules.development.editors.windsurf.enable = false;
+  modules.development.editors.devin.enable = false;
   modules.development.editors.codex.enable = true;
 
   # [ desktop ]
