@@ -1,0 +1,163 @@
+[app]
+overall = { bg = "#FAFAFA" }
+
+[mgr]
+cwd = { fg = "#383A42", bold = true }
+
+find_keyword = { fg = "#0184BC", reversed = true }
+find_position = { fg = "#0184BC", bold = true, italic = true }
+
+marker_copied = { fg = "#50A14F", bg = "#50A14F" }
+marker_cut = { fg = "#E45649", bg = "#E45649" }
+marker_marked = { fg = "#BFCEFF", bg = "#BFCEFF" }
+marker_selected = { fg = "#0184BC", bg = "#0184BC" }
+
+count_copied = { fg = "#50A14F", bold = true, reversed = true }
+count_cut = { fg = "#E45649", bold = true, reversed = true }
+count_selected = { fg = "#0184BC", bold = true, reversed = true }
+
+border_symbol = "│"
+border_style = { fg = "#EBEBEB" }
+
+[indicator]
+parent = { underline = true }
+current = { fg = "#383A42", bg = "#EBEBEB" }
+preview = { underline = true }
+padding = { open = "█", close = "█" }
+
+[tabs]
+active = { fg = "#383A42", bg = "#E0E0E0", bold = true }
+inactive = { fg = "#8A8F98", bg = "#EBEBEB" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "#383A42", bg = "#E0E0E0", bold = true }
+normal_alt = { fg = "#8A8F98", bg = "#EBEBEB" }
+
+select_main = { fg = "#FAFAFA", bg = "#0184BC", bold = true }
+select_alt = { fg = "#0184BC", bg = "#E8F1F8" }
+
+unset_main = { fg = "#FAFAFA", bg = "#0184BC", bold = true }
+unset_alt = { fg = "#0184BC", bg = "#E8F1F8" }
+
+[status]
+overall = { fg = "#383A42" }
+
+perm_type = { fg = "#0997B3" }
+perm_read = { fg = "#C18401" }
+perm_write = { fg = "#E45649" }
+perm_exec = { fg = "#50A14F" }
+perm_sep = { fg = "#8A8F98" }
+
+progress_label = { fg = "#FAFAFA" }
+progress_normal = { fg = "#0184BC", bg = "#BFCEFF" }
+progress_error = { bg = "#E45649" }
+
+[which]
+border = { fg = "#E0E0E0" }
+cols = 3
+mask = { bg = "#FAFAFA" }
+cand = { fg = "#0184BC", bold = true }
+rest = { fg = "#0184BC", italic = true }
+desc = { fg = "#A0A1A7" }
+separator = " "
+separator_style = { }
+
+[confirm]
+border = { fg = "#E0E0E0" }
+title = { fg = "#A0A1A7", bold = true }
+body = { fg = "#383A42", bold = true }
+list = { fg = "#383A42" }
+btn_yes = { fg = "#383A42", bg = "#E0E0E0", bold = true }
+btn_no = { fg = "#8A8F98", bg = "#EBEBEB" }
+
+[spot]
+border = { fg = "#E0E0E0" }
+title = { fg = "#A0A1A7", bold = true }
+tbl_col = { fg = "#8A8F98" }
+tbl_cell = { fg = "#383A42", bg = "#EBEBEB" }
+
+[notify]
+title_info = { fg = "#0997B3" }
+title_warn = { fg = "#C18401" }
+title_error = { fg = "#E45649" }
+
+[pick]
+border = { fg = "#E0E0E0", bold = true }
+active = { fg = "#383A42" }
+inactive = { fg = "#8A8F98" }
+
+[input]
+border = { fg = "#E0E0E0" }
+title = { fg = "#A0A1A7", bold = true }
+value = { fg = "#383A42" }
+selected = { bg = "#F5F5F5" }
+
+[cmp]
+border = { fg = "#E0E0E0", bold = true }
+active = { fg = "#383A42", bg = "#EBEBEB" }
+inactive = { fg = "#8A8F98" }
+
+[tasks]
+border = { fg = "#E0E0E0" }
+title = { fg = "#A0A1A7", bold = true }
+hovered = { fg = "#383A42", bg = "#EBEBEB" }
+
+[help]
+border = { fg = "#E0E0E0" }
+chord = { fg = "#0184BC", bold = true }
+action = { fg = "#A0A1A7" }
+hovered = { bg = "#EBEBEB" }
+
+[filetype]
+rules = [
+  { mime = "inode/empty", fg = "#A0A1A7" },
+
+  { url = "*", is = "orphan", fg = "#A0A1A7" },
+  { url = "*/", is = "orphan", fg = "#A0A1A7" },
+  { url = "*", is = "link", fg = "#0184BC" },
+  { url = "*/", is = "link", fg = "#0184BC" },
+  { url = "*", is = "block", fg = "#383A42" },
+  { url = "*", is = "char", fg = "#383A42" },
+  { url = "*", is = "fifo", fg = "#A626A4" },
+  { url = "*", is = "sock", fg = "#A626A4" },
+  { url = "*", is = "sticky", fg = "#383A42" },
+  { url = "*", is = "dummy", fg = "#A0A1A7" },
+
+  { url = "*/", fg = "#383A42" },
+  { url = "*", is = "exec", fg = "#50A14F" },
+  { url = "*", fg = "#8A8F98" }
+]
+
+[icon]
+dirs = [
+  { name = ".config", text = "", fg = "#0184BC" },
+  { name = ".git", text = "", fg = "#0184BC" },
+  { name = ".github", text = "", fg = "#0184BC" },
+  { name = ".npm", text = "", fg = "#0184BC" },
+  { name = "Desktop", text = "", fg = "#0184BC" },
+  { name = "Development", text = "", fg = "#0184BC" },
+  { name = "Documents", text = "", fg = "#0184BC" },
+  { name = "Downloads", text = "", fg = "#0184BC" },
+  { name = "Library", text = "", fg = "#0184BC" },
+  { name = "Movies", text = "", fg = "#0184BC" },
+  { name = "Music", text = "", fg = "#0184BC" },
+  { name = "Pictures", text = "", fg = "#0184BC" },
+  { name = "Public", text = "", fg = "#0184BC" },
+  { name = "Videos", text = "", fg = "#0184BC" }
+]
+conds = [
+  { if = "orphan", text = "", fg = "#A0A1A7" },
+  { if = "link", text = "", fg = "#0184BC" },
+  { if = "block", text = "", fg = "#383A42" },
+  { if = "char", text = "", fg = "#383A42" },
+  { if = "fifo", text = "", fg = "#A626A4" },
+  { if = "sock", text = "", fg = "#A626A4" },
+  { if = "sticky", text = "", fg = "#383A42" },
+  { if = "dummy", text = "", fg = "#A0A1A7" },
+
+  { if = "dir", text = "", fg = "#0184BC" },
+  { if = "exec", text = "", fg = "#50A14F" },
+  { if = "!dir", text = "", fg = "#8A8F98" }
+]

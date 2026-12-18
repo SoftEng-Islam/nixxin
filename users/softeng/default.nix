@@ -488,7 +488,7 @@ self: {
 
   # [ SYSTEM ]
   modules.system.radeon = false;
-  modules.system.oom = false; # user-space Out-Of-Memory (OOM) killer.
+  modules.system.oom = true; # user-space Out-Of-Memory (OOM) killer.
   modules.system.rocm = true; # true | false
   modules.system.videoDrivers = [
     "amdgpu"
@@ -582,6 +582,9 @@ self: {
     # "nosoftlockup" # Disable soft lockup detection
 
     # --- MEMORY & WORKQUEUE ---
+    # zram swap already compresses; zswap would compress twice and its pool
+    # eats RAM under pressure (contributed to the OOM on 2026-12-16)
+    "zswap.enabled=0"
     # "page_alloc.shuffle=1" # Randomize page allocator freelists (security + performance)
     # "workqueue.power_efficient=false" # Disable power-efficient workqueues for performance
 

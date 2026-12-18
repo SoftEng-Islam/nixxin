@@ -8,13 +8,13 @@
       mode = "2560x1440@144";
       position = "0x0";
       scale = 1;
-      # vrr = 2;
+      vrr = 2;
       bitdepth = 8; # This MUST be 10 for HDR to work properly
       # cm = "srgb"; # Desktop stays in sRGB; cm_auto_hdr handles HDR games
       # sdr_eotf = "gamma22";
       # supports_hdr = -1; # Force HDR support. -1 = off, 0 = auto, 1 = on. Options: [-1 - 1]
       sdrbrightness = 1.0;
-      sdrsaturation = 1.2;
+      sdrsaturation = 1.5;
     }
     {
       # Secondary: Samsung S22C450 (1080p @ 60Hz)
@@ -22,7 +22,7 @@
       mode = "1920x1080@60";
       position = "2560x0";
       scale = 1;
-      # vrr = 0;
+      vrr = 0;
       bitdepth = 8;
       # cm = "srgb"; # Desktop stays in sRGB; cm_auto_hdr handles HDR games
       # sdr_eotf = "gamma22";

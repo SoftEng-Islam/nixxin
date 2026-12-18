@@ -38,8 +38,10 @@ in {
     "vm.mmap_rnd_compat_bits" = 16; # Compatible ASLR entropy
 
     #! Swap related { Virtual memory tweaks }
-    # Change this value as needed (0-100) 0 makes kernel avoid swap as much as possible
-    "vm.swappiness" = 10;
+    # High value is correct here: the only swap device is zram (compressed
+    # RAM), not disk, so swapping idle anon pages early is cheap and prevents
+    # the kernel hoarding anon memory until global OOM.
+    "vm.swappiness" = 100;
     "vm.watermark_boost_factor" = 0;
     "vm.watermark_scale_factor" = 125;
     "vm.page-cluster" = 0;

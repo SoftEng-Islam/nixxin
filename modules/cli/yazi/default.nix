@@ -19,15 +19,17 @@ in
       enableZshIntegration = true;
       enableBashIntegration = true;
       enableFishIntegration = true;
-      package = pkgs.yazi.override {
+      # Unstable ships yazi >= 26.8.15, required by augment-command.yazi.
+      # nixos-26.05's yazi (26.5.6) is too old.
+      package = pkgs.unstable.yazi.override {
         _7zz = pkgs._7zz; # Support for RAR extraction
       };
       settings = import ./yazi_settings.nix;
       keymap = import ./keymap.nix;
       theme = import ./theme.nix;
       flavors = {
-        flexoki-light = inputs.yazi-flexoki-light;
-        flexoki-dark = inputs.yazi-flexoki-dark;
+        onehalf-dark = ./flavors/onehalf-dark.yazi;
+        onehalf-light = ./flavors/onehalf-light.yazi;
       };
       plugins = {
         augment-command = "${inputs.yazi-augment-command}";
