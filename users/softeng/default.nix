@@ -91,7 +91,7 @@ self: {
   # Modules: To Enable/Disable.
   # NOTE: The Options doesn't have effect if the module is disabled.
   # Set true to Enable, and false to Disable.
-  modules.ai.enable = false;
+  modules.ai.enable = true;
   modules.android.enable = true;
   modules.audio.enable = true;
   modules.automation.enable = true;

@@ -1,7 +1,6 @@
 {
   settings,
   lib,
-  config,
   pkgs,
   ...
 }:
@@ -12,6 +11,9 @@ in
 mkIf (settings.modules.data_transferring.aria.enable or false) {
   # ----- The manual of aria2 -----
   # https://aria2.github.io/manual/en/html/aria2c.html
+  #
+  # To the aria2 RPC server use
+  # aria2c --enable-rpc --rpc-listen-all=false --rpc-listen-port=6800
 
   # ----- The configuration of aria2 -----
   home-manager.users.${settings.user.username} = {

@@ -1,6 +1,5 @@
 {
   settings,
-  config,
   lib,
   pkgs,
   ...

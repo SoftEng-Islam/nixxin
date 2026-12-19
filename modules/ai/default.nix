@@ -12,6 +12,7 @@ in
     ./ollama.nix
     ./claude-code.nix
     ./gemini-cli.nix
+    ./ai-tools
   ];
 
   # What this does?
