@@ -2,6 +2,7 @@
   settings,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 let
@@ -27,4 +28,7 @@ in
   #     ];
   #   };
   # };
+  environment.systemPackages = with pkgs; [
+    inputs.delta.packages.${pkgs.stdenv.hostPlatform.system}.delta
+  ];
 }
