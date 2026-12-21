@@ -143,8 +143,8 @@
 
     # delta AI - delta-nix
     # https://github.com/zed-industries/delta-nix
-    inputs.delta.url = "github:zed-industries/delta-nix";
-    inputs.delta.inputs.nixpkgs.follows = "nixpkgs";
+    delta.url = "github:zed-industries/delta-nix";
+    delta.inputs.nixpkgs.follows = "nixpkgs";
 
     # ChatGPT desktop client.
     chatgpt-desktop-app.url = "github:poeck/chatgpt-desktop-app-nix-flake";
