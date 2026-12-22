@@ -63,6 +63,26 @@
         "url": "https://api.github.com/repos/storytold/deckcraft/releases/tags/v0.18.1"
       }
     },
+    "delta": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797446960,
+        "narHash": "sha256-ehWvNiQ44R+CbzlmBSAJHYqdNKQYK2ACebPz0mieI7M=",
+        "owner": "zed-industries",
+        "repo": "delta-nix",
+        "rev": "3d22abbef93c7dd817f63eebaa26e52bcb172966",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zed-industries",
+        "repo": "delta-nix",
+        "type": "github"
+      }
+    },
     "designcraft-release": {
       "flake": false,
       "locked": {
@@ -844,6 +864,7 @@
         "cadcraft-release": "cadcraft-release",
         "chatgpt-desktop-app": "chatgpt-desktop-app",
         "deckcraft-release": "deckcraft-release",
+        "delta": "delta",
         "designcraft-release": "designcraft-release",
         "effectcraft-release": "effectcraft-release",
         "figcraft-release": "figcraft-release",

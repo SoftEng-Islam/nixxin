@@ -365,17 +365,6 @@
                   # nixos-26.05 ships fzf 0.72.0 but home-manager's fzf module now
                   # requires >= 0.73.0 for nushell integration. Pull fzf from unstable.
                   fzf = unstable.legacyPackages.${arch}.fzf;
-
-                  # libplacebo's Vulkan codegen passes an ElementTree instead of its
-                  # root element, which breaks with newer Python. Patch it in place.
-                  libplacebo = _prev.libplacebo.overrideAttrs (old: {
-                    postPatch = (old.postPatch or "") + ''
-                      # Only patch if the old VkXML(ET.parse(xmlfile)) pattern is present
-                      if [ -f src/vulkan/utils_gen.py ]; then
-                        sed -i 's/VkXML(ET.parse(xmlfile))/VkXML(ET.parse(xmlfile).getroot())/g' src/vulkan/utils_gen.py || true
-                      fi
-                    '';
-                  });
                 })
               ];
             }
