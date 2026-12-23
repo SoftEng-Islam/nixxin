@@ -26,7 +26,7 @@ self: {
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.05"; # Did you read the comment?
+  system.stateVersion = "26.05"; # Did you read the comment?
 
   system.kernel = pkgs.linuxPackages_zen;
 
@@ -34,7 +34,7 @@ self: {
   system.enableLogs = false; # To enable logs
   system.upgrade.enable = true;
   system.upgrade.allowReboot = true;
-  system.upgrade.channel = "https://channels.nixos.org/nixos-unstable";
+  system.upgrade.channel = "https://channels.nixos.org/nixos-26.05";
 
   # ----------------------------------------------
   # ---- Home-Manager Information And Configuration
@@ -46,7 +46,7 @@ self: {
   # You should not change this value, even if you update Home Manager. If you do
   # want to update the value, then make sure to first check the Home Manager
   # release notes.
-  home.stateVersion = "25.05"; # ! Please read the comment before changing.
+  home.stateVersion = "26.05"; # ! Please read the comment before changing.
 
   # ?
   home.backupFileExtension = null;

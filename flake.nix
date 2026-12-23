@@ -373,6 +373,18 @@
             ./users/configuration.nix
           ];
         };
+
+        # Local practice VM for a future Hetzner VPS.
+        # Server settings live in hosts/vps/default.nix (reusable on real
+        # hardware); VM-only settings in hosts/vps/vm.nix.
+        # Build/run: nixos-rebuild build-vm --flake .#vps
+        vps = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            ./hosts/vps/default.nix
+            ./hosts/vps/vm.nix
+          ];
+        };
       };
 
       # Cheap check that forces `settings` to evaluate, so a malformed

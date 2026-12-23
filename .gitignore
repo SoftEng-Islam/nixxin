@@ -9,6 +9,8 @@ docs/tmp
 fishd.tmp*
 generated
 node_modules/
+result
+*.qcow2
 ignore/*
 assets/wallpapers/*
 .vscode

@@ -16,13 +16,13 @@ self: {
   # ----------------------------------------------
   HOME = "/home/${self.user.username}"; # Home Directory
   system.name = "nixos";
-  system.stateVersion = "25.05"; # Did you read the comment?
+  system.stateVersion = "26.05"; # Did you read the comment?
   system.useTmpfs = true;
   system.enableLogs = false; # To enable logs
   system.upgrade.enable = false;
   system.upgrade.allowReboot = false;
-  system.upgrade.channel = "https://channels.nixos.org/nixos-unstable";
-  home.stateVersion = "25.05";
+  system.upgrade.channel = "https://channels.nixos.org/nixos-26.05";
+  home.stateVersion = "26.05";
   home.backupFileExtension = null;
   home.manual.html = false;
   home.manual.json = false;
