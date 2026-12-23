@@ -35,6 +35,7 @@
     extraGroups = [ "wheel" ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBUfcNn4oid911pXtLPTlh0NgpWKju0VfYPN2ORRTpxj softeng"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAPL2qGRfQ+jce9AGByJDVyLh1AyGZHc1nymtuPY4typ softeng-vps"
     ];
   };
 
