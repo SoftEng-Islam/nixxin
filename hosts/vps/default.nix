@@ -41,9 +41,13 @@
   # --- Caddy ---
   services.caddy = {
     enable = true;
-    virtualHosts."":extraConfig = ''
-      respond "Hello from my VPS"
-    '';
+    virtualHosts = {
+      "" = {
+        extraConfig = ''
+          respond "Hello from my VPS"
+        '';
+      };
+    };
   };
 
   # PRACTICE ONLY: passwordless sudo for the wheel group so the local VM is
