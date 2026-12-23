@@ -38,9 +38,10 @@ in {
     "vm.mmap_rnd_compat_bits" = 16; # Compatible ASLR entropy
 
     #! Swap related { Virtual memory tweaks }
-    # High value is correct here: the only swap device is zram (compressed
-    # RAM), not disk, so swapping idle anon pages early is cheap and prevents
-    # the kernel hoarding anon memory until global OOM.
+    # High value is correct here: zram (compressed RAM) is the preferred swap
+    # device (priority 100), so swapping idle anon pages early is cheap and
+    # prevents the kernel hoarding anon memory until global OOM. The disk
+    # swapfile below only engages once zram is completely full.
     "vm.swappiness" = 100;
     "vm.watermark_boost_factor" = 0;
     "vm.watermark_scale_factor" = 125;
@@ -54,6 +55,18 @@ in {
     # Avoid stalls on memory allocations
     "vm.min_free_kbytes" = 128 * 1024; # default of 66 * 1024
   };
+
+  # Disk-backed swap as a safety net behind zram (priority 100). Without it,
+  # once zram0 fills up the only options left are systemd-oomd / the kernel
+  # OOM killer terminating user processes. This file is only used after zram
+  # is completely full, so it doesn't hurt normal performance.
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 16384; # MiB
+      priority = 10;
+    }
+  ];
 
   nixpkgs.overlays = [
     # nixos-rebuild ignores tmpdir set (elsewhere in file) to avoid OOS
