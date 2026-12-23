@@ -41,13 +41,14 @@
   # --- Caddy ---
   services.caddy = {
     enable = true;
-    virtualHosts = {
-      "" = {
-        extraConfig = ''
-          respond "Hello from my VPS"
-        '';
-      };
-    };
+    # Catch-all site on port 80. `extraConfig` is raw Caddyfile inserted at
+    # the top level; a virtualHosts."" entry doesn't work because it
+    # generates a site block with an empty address, which Caddy rejects.
+    extraConfig = ''
+      :80 {
+        respond "Hello from my VPS"
+      }
+    '';
   };
 
   # PRACTICE ONLY: passwordless sudo for the wheel group so the local VM is

@@ -86,45 +86,36 @@ curl http://localhost:8080
 # Hello from my VPS
 ```
 
-The current config is a minimal placeholder:
+The current config is a minimal placeholder using `extraConfig`, which
+is raw Caddyfile syntax inserted at the top level of the generated
+file. `:80` is a catch-all site address (any hostname, port 80):
 
 ```nix
 services.caddy = {
   enable = true;
-  virtualHosts = {
-    "" = {
-      extraConfig = ''
-        respond "Hello from my VPS"
-      '';
-    };
-  };
+  extraConfig = ''
+    :80 {
+      respond "Hello from my VPS"
+    }
+  '';
 };
 ```
 
-`virtualHosts.""` matches any hostname (there's no real domain locally).
-`extraConfig` is raw Caddyfile syntax — note it must be a nested
-attrset (`"" = { ... }`), since `virtualHosts."":extraConfig` isn't
-valid Nix syntax. Useful snippets:
+Note: `virtualHosts.""` does **not** work for a catch-all — the module
+generates a site block with an empty address, and Caddy refuses to
+start. If you want per-hostname virtual hosts, use real names as keys,
+e.g. `virtualHosts."example.com".extraConfig`, or `virtualHosts = {
+"example.com" = { ... }; }` (the `"" = { }` nested form is required —
+`virtualHosts."":extraConfig` isn't valid Nix syntax). Useful snippets
+inside a `:80 { ... }` block:
 
 ```nix
 # Serve static files from /var/www
-virtualHosts = {
-  "" = {
-    extraConfig = ''
-      root * /var/www
-      file_server
-    '';
-  };
-};
+root * /var/www
+file_server
 
 # Reverse-proxy to an app listening on port 3000
-virtualHosts = {
-  "" = {
-    extraConfig = ''
-      reverse_proxy localhost:3000
-    '';
-  };
-};
+reverse_proxy localhost:3000
 ```
 
 Notes:
