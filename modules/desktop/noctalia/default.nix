@@ -9,7 +9,18 @@
 with forge.lib;
 {
   imports = [
+    importDir
+    ./plugins
+    {
+      inherit
+        pkgs
+        lib
+        settings
+        inputs
+        ;
+    }
     ./greeter.nix
+
   ];
 
   home-manager.users.${settings.user.username} = {

@@ -1,8 +1,6 @@
 {
   settings,
   inputs,
-  lib,
-  pkgs,
   ...
 }:
 {
