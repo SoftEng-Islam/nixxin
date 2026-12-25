@@ -1,6 +1,7 @@
 {
   settings,
   lib,
+  pkgs,
   ...
 }:
 {
@@ -22,5 +23,9 @@
     ./screenshot.nix
     ./tools.nix
     ./xdg.nix
+  ];
+  environment.systemPackages = with pkgs; [
+    # Open Source Electronics Design Automation suite
+    kicad
   ];
 }
