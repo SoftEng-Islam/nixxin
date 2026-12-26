@@ -8,20 +8,18 @@
 }:
 with forge.lib;
 {
-  imports = [
-    importDir
-    ./plugins
-    {
-      inherit
-        pkgs
-        lib
-        settings
-        inputs
-        ;
-    }
-    ./greeter.nix
+  imports =
+    lib.flatten (
+      lib.optional (builtins.pathExists ./plugins) (
+        map (name: ./plugins + "/${name}") (
+          builtins.filter (lib.hasSuffix ".nix") (builtins.attrNames (builtins.readDir ./plugins))
+        )
+      )
+    )
+    ++ [
 
-  ];
+      ./greeter.nix
+    ];
 
   home-manager.users.${settings.user.username} = {
     imports = [

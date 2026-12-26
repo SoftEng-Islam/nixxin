@@ -64,5 +64,22 @@ in
       hide_when_single_layout = false; # hide the widget when only one layout is configured
       # cycle_command           = ""         # custom command to cycle layouts (empty = compositor backend)
     };
+
+    # Plugin widgets: type is the fully-qualified plugin entry id.
+    emoji-picker = {
+      type = "liamwh/emoji-picker:widget";
+    };
+    color-picker = {
+      type = "oldirtty/color_picker:widget";
+    };
+    pomodoro = {
+      type = "thepunkoff/pomodoro:widget";
+    };
+    udiskie = {
+      type = "aristides/udiskie:status";
+    };
+    todo = {
+      type = "nightwatch75/todo:todo";
+    };
   };
 }
