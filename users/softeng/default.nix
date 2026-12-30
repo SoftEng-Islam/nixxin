@@ -129,7 +129,7 @@ self: {
   modules.system.enable = true;
   modules.users.enable = true;
   modules.virtualization.enable = true;
-  modules.windows.enable = false;
+  modules.windows.enable = true;
   modules.zram.enable = true;
 
   # ----------------------------------------------
@@ -218,16 +218,16 @@ self: {
   modules.hacking.hashcat.enable = false;
 
   # [ Development ]
-  modules.development.api-tools.enable = false;
+  modules.development.api-tools.enable = true;
   modules.development.cloud-tools.enable = false;
 
   # Databases
-  modules.development.databases.enable = false;
+  modules.development.databases.enable = true;
   modules.development.databases.postgresql.enable = false;
   modules.development.databases.mariadb.enable = false;
   modules.development.databases.redis.enable = false;
   modules.development.databases.mongodb.enable = false;
-  modules.development.databases.tools.enable = false;
+  modules.development.databases.tools.enable = true;
 
   # Languages
   modules.development.languages.enable = true;

@@ -24,7 +24,8 @@ mkIf (settings.modules.windows.enable or false) {
     WINEESYNC = "1";
     WINEFSYNC = "1";
   };
-
+  # faster thread sync, used by Wine 11+
+  boot.kernelModules = [ "ntsync" ];
   home-manager.users."${settings.user.username}" = {
     xdg.desktopEntries.wine = {
       name = "Wine Windows Program Loader";
@@ -36,10 +37,10 @@ mkIf (settings.modules.windows.enable or false) {
   };
 
   environment.systemPackages = with pkgs; [
-    wine        # 32+64-bit Windows app compatibility
-    winetricks  # Install DLLs and components
-    winePackages.fonts  # Microsoft-compatible fonts
-    cifs-utils  # SMB/Windows share mounting
+    wine # 32+64-bit Windows app compatibility
+    winetricks # Install DLLs and components
+    winePackages.fonts # Microsoft-compatible fonts
+    cifs-utils # SMB/Windows share mounting
 
     # Removed (install manually if needed):
     # wine64           — included in wine's wineWow64 build
