@@ -10,11 +10,11 @@
     ./appimage.nix
     ./dconf.nix
     ./fileManager
-    ./hyprland
     ./image_viewer.nix
     ./KeePassXC.nix
     ./keyring.nix
     ./noctalia
+    ./umbriel.nix
     ./mdbook.nix
     # ./openrgb.nix
     ./polkit.nix

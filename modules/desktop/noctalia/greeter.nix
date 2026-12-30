@@ -7,7 +7,7 @@
     enable = true;
     settings = {
       # Session Name from `noctalia-greeter sessions` (picker label, not .desktop id).
-      session.default = "Hyprland"; # Session selected on startup; overrides [session].last
+      session.default = "Umbriel"; # Session selected on startup; overrides [session].last
       # Opens the password step for this account on startup.
       user.default = settings.user.username;
       appearance = {

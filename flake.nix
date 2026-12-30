@@ -72,6 +72,9 @@
     # Desktop: Quickshell, Noctalia shell
     # ---------------------------------------------------------------------
 
+    # https://docs.noctalia.dev/umbriel/installation/
+    umbriel.url = "github:noctalia-dev/umbriel";
+
     # Quickshell — QtQuick-based shell toolkit.
     # Upstream lives on outfoxxed's Forgejo instance, not GitHub.
     quickshell = {
@@ -330,6 +333,7 @@
           modules = [
             # External NixOS modules.
             inputs.home-manager.nixosModules.home-manager
+            inputs.umbriel.nixosModules.default
             inputs.noctalia-greeter.nixosModules.default
             inputs.impermanence.nixosModules.impermanence
             sops-nix.nixosModules.sops

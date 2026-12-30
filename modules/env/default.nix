@@ -17,8 +17,8 @@
     # localBinInPath = false;
     variables = {
 
-      XDG_CURRENT_DESKTOP = "Hyprland";
-      XDG_SESSION_DESKTOP = "Hyprland";
+      XDG_CURRENT_DESKTOP = "Umbriel";
+      XDG_SESSION_DESKTOP = "Umbriel";
       XDG_SESSION_TYPE = "wayland";
 
       # Disable window decoration for Wayland Qt apps

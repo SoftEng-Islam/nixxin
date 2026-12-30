@@ -119,7 +119,7 @@ in
       extra-substituters = [
         "https://cache.lantian.pub/lantian"
         "https://nix-community.cachix.org"
-        "https://hyprland.cachix.org"
+        "https://noctalia.cachix.org"
         "https://nixpkgs-python.cachix.org"
         "https://nixpkgs-wayland.cachix.org"
         "https://yazi.cachix.org"
@@ -127,7 +127,7 @@ in
 
       extra-trusted-public-keys = [
         "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
-        "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "nixpkgs-wayland.cachix.org-1:3lwxaILxMRkVhehr5StQprHdEo4IrE8sRho9R9HOLYA="
         "nixpkgs-python.cachix.org-1:hxjI7pFxTyuTHn2NkvWCrAUcNZLNS3ZAvfYNuYifcEU="

@@ -13,11 +13,6 @@ lib.mkIf (settings.modules.desktop.keyring.enable or false) {
     enable = true;
   };
   security.pam.services.greetd.enableGnomeKeyring = true;
-  # Don't enable gnome-keyring PAM helper for the SDDM greeter; the greeter
-  # runs before a per-user systemd session exists and gkr-pam can fail
-  # with "unable to locate daemon control file". Let the user's PAM
-  # session handle unlocking the keyring instead.
-  security.pam.services.sddm.enableGnomeKeyring = false;
 
   # GNOME Keyring (default secret service provider)
   services.gnome.gnome-keyring.enable = true; # User's credentials manager

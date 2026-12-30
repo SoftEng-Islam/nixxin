@@ -16,7 +16,6 @@ in
     # This package provides key portal services such as file access,
     # printing, and screenshots for sandboxed apps.
     extraPortals = with pkgs; [
-      xdg-desktop-portal-hyprland
       xdg-desktop-portal-gtk
     ];
 
@@ -26,15 +25,8 @@ in
     # to system resources like file dialogs and screen sharing.
     config = {
       common.default = [
-        "hyprland"
         "gtk"
       ];
-      hyprland = {
-        default = [
-          "hyprland"
-          "gtk"
-        ];
-      };
     };
   };
   home-manager.users.${settings.user.username} = {

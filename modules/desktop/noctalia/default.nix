@@ -72,7 +72,6 @@ with forge.lib;
   };
   environment.systemPackages = with pkgs; [
     # Noctalia screenshot plugin needs this package
-    hyprshot
     udiskie
   ];
 }
