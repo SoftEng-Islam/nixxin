@@ -171,6 +171,11 @@ lib.mkIf (settings.modules.media.mpv) {
         X = "add audio-delay 0.1";
         r = "add sub-pos -1";
         t = "add sub-pos +1";
+
+        # [ sets the start, ] sets the end and \ clears the loop. This replaces the default speed control on [ and ], so pick other keys if you use those.
+        "[" = "set ab-loop-a \${=time-pos}";
+        "]" = "set ab-loop-b \${=time-pos}";
+        "\\" = "set ab-loop-a no; set ab-loop-b no";
       };
     };
   };
