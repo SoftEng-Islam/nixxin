@@ -70,6 +70,7 @@ with forge.lib;
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
+
   environment.systemPackages = with pkgs; [
     # Noctalia screenshot plugin needs this package
     udiskie

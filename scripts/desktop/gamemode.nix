@@ -1,8 +1,7 @@
 { pkgs, ... }:
-# Source: https://wiki.hyprland.org/Configuring/Uncommon-tips--tricks/
 # For increased performance in games, or for less distractions at a keypress
 # Edit to your liking of course. If animations are enabled, it disables all the pretty stuff. Otherwise, the script reloads your config to grab your defaults.
-# Hotkey is configured in Hyprland keybindings (this repo uses $main+F2).
+# The compositor appearance overrides are temporary for the current Umbriel session.
 let
   runGamemode = pkgs.writeShellScriptBin "run-gamemode" ''
         set -u
@@ -12,7 +11,6 @@ let
         ENABLED_MARKER="''${STATE_DIR}/enabled"
         PREV_PROFILE_FILE="''${STATE_DIR}/power_profile_before"
 
-        HYPRSHADE="${pkgs.hyprshade}/bin/hyprshade"
         NOTIFY="${pkgs.libnotify}/bin/notify-send"
         GAMEMODED="${pkgs.gamemode}/bin/gamemoded"
 
@@ -26,10 +24,38 @@ let
           fi
         }
 
-        hypr_ok() {
-          have hyprctl || return 1
-          hyprctl getoption animations:enabled >/dev/null 2>&1 || return 1
+        umbriel_ok() {
+          have umbriel || return 1
+          umbriel config get appearance.blur.enabled >/dev/null 2>&1 || return 1
           return 0
+        }
+
+        compositor_settings=(
+          animation.enabled
+          appearance.blur.enabled
+          appearance.shadow.enabled
+          layout.gap
+          appearance.border_width
+          appearance.corner_radius
+        )
+
+        restore_compositor_settings() {
+          local setting
+          local failed=0
+          for setting in "''${compositor_settings[@]}"; do
+            umbriel config unset "$setting" || failed=1
+          done
+          return "$failed"
+        }
+
+        restore_power_profile() {
+          if have powerprofilesctl && [[ -r "$PREV_PROFILE_FILE" ]]; then
+            local prev_profile
+            prev_profile="$(head -n 1 "$PREV_PROFILE_FILE" 2>/dev/null || true)"
+            if [[ -n "$prev_profile" ]]; then
+              powerprofilesctl set "$prev_profile" >/dev/null 2>&1 || return 1
+            fi
+          fi
         }
 
         read1() {
@@ -88,51 +114,39 @@ let
             write_sysfs "$amd_card/device/power_dpm_state" "performance"
           fi
 
-          # Stop distractions.
+          if ! umbriel config set animation.enabled false \
+            || ! umbriel config set appearance.blur.enabled false \
+            || ! umbriel config set appearance.shadow.enabled false \
+            || ! umbriel config set layout.gap 0 \
+            || ! umbriel config set appearance.border_width 0 \
+            || ! umbriel config set appearance.corner_radius 0; then
+            notify "GameMode" "Could not apply Umbriel performance settings"
+            if ! restore_compositor_settings; then
+              notify "GameMode" "Could not restore Umbriel settings after failure"
+            fi
+            restore_power_profile || notify "GameMode" "Could not restore the previous power profile"
+            return 1
+          fi
+
           if have noctalia; then
             noctalia kill >/dev/null 2>&1 || true
           fi
-
-          # Apply Hyprland "game mode" tweaks.
-          hyprctl --batch "\
-            keyword animations:enabled 0;\
-            keyword decoration:shadow:enabled 0;\
-            keyword decoration:blur:enabled 0;\
-            keyword general:gaps_in 0;\
-            keyword general:gaps_out 0;\
-            keyword general:border_size 0;\
-            keyword decoration:rounding 0" >/dev/null 2>&1 || true
 
           : >"$ENABLED_MARKER" 2>/dev/null || true
           notify "GameMode" "Enabled"
         }
 
         disable_mode() {
-          # Capture current hyprshade state (reload can reset shaders).
-          local hyprshade_current=""
-          if [[ -x "$HYPRSHADE" ]]; then
-            hyprshade_current="$("$HYPRSHADE" current 2>/dev/null || true)"
-          fi
-
-          hyprctl reload >/dev/null 2>&1 || true
-          sleep 0.5
-
-          if [[ "$hyprshade_current" == "blue-light-filter" ]]; then
-            "$HYPRSHADE" on ~/.config/hypr/shaders/blue-light-filter.glsl >/dev/null 2>&1 || true
-            notify "Blue Filter" "Restored"
+          if ! restore_compositor_settings; then
+            notify "GameMode" "Could not restore Umbriel settings"
+            return 1
           fi
 
           if have noctalia; then
             noctalia -n >/dev/null 2>&1 &
           fi
 
-          # Restore previous power profile if we captured it.
-          if have powerprofilesctl && [[ -r "$PREV_PROFILE_FILE" ]]; then
-            prev_profile="$(head -n 1 "$PREV_PROFILE_FILE" 2>/dev/null || true)"
-            if [[ -n "$prev_profile" ]]; then
-              powerprofilesctl set "$prev_profile" >/dev/null 2>&1 || true
-            fi
-          fi
+          restore_power_profile || notify "GameMode" "Could not restore the previous power profile"
 
           rm -rf "$STATE_DIR" 2>/dev/null || true
           notify "GameMode" "Disabled"
@@ -148,8 +162,8 @@ let
 
         action="''${1:-toggle}"
 
-        if ! hypr_ok; then
-          notify "GameMode" "Hyprland not detected (hyprctl failed)"
+        if ! umbriel_ok; then
+          notify "GameMode" "Umbriel session not detected"
           exit 1
         fi
 
